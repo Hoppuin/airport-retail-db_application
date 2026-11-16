@@ -8,8 +8,9 @@ import java.sql.*;
 public class ProductSQL {
 
     public void add(Product product) {
-        String sql =    "INSERT INTO product (product_name, product_category, description, unit_price)" + 
-                        "VALUES (?, ?, ?, ?)";
+        StringBuilder query = new StringBuilder();
+        query.append("  INSERT INTO product (product_name, product_category, description, unit_price)"); 
+        query.append("  VALUES (?, ?, ?, ?)");
 
         Connection c = Database.getConnection();
         if (c == null) {
@@ -17,7 +18,7 @@ public class ProductSQL {
             return;
         }
 
-        try (PreparedStatement pstmt = c.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
 
             pstmt.setString(1, product.getName());
             pstmt.setString(2, product.getCategory());
