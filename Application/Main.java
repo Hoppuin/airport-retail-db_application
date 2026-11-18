@@ -29,9 +29,9 @@ public class Main {
         // try dialog windows eto yung for the adding of data
 
         new AddProductDialog(null, true).setVisible(true);
-        // new AddShelfDialog(null, true).setVisible(true);
-        // new AddInventoryDialog(null, true).setVisible(true);
-        // new AddSupplierDialog(null, true).setVisible(true);
+        new AddShelfDialog(null, true).setVisible(true);
+        new AddInventoryDialog(null, true).setVisible(true);
+        new AddSupplierDialog(null, true).setVisible(true);
 
 
         new MainView().setVisible(true);

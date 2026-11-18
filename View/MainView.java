@@ -36,81 +36,81 @@ public class MainView extends javax.swing.JFrame {
         jFrame1 = new javax.swing.JFrame();
         jSeparator1 = new javax.swing.JSeparator();
         jSeparator2 = new javax.swing.JSeparator();
-        jPanel6 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jTabbedPane1 = new javax.swing.JTabbedPane();
-        productTab = new javax.swing.JPanel();
-        productPanel = new javax.swing.JPanel();
-        first = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        middle = new javax.swing.JPanel();
-        jPanel7 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        pnl_header = new javax.swing.JPanel();
+        lbl_logo = new javax.swing.JLabel();
+        tabs_main = new javax.swing.JTabbedPane();
+        pnl_productTab = new javax.swing.JPanel();
+        pnl_product = new javax.swing.JPanel();
+        pnl_productHeader = new javax.swing.JPanel();
+        lbl_productTitle = new javax.swing.JLabel();
+        lbl_productSubtitle = new javax.swing.JLabel();
+        pnl_productToolbar = new javax.swing.JPanel();
+        lbl_productSearch = new javax.swing.JLabel();
+        txt_productSearch = new javax.swing.JTextField();
+        pnl_productFilters = new javax.swing.JPanel();
+        lbl_productCategory = new javax.swing.JLabel();
+        cmb_productCategory = new javax.swing.JComboBox<>();
+        lbl_productStatus = new javax.swing.JLabel();
+        cmb_productStatus = new javax.swing.JComboBox<>();
         jButton3 = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
-        last = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
-        jTable2.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));  
-        jTable2.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
-        shelfTab = new javax.swing.JPanel();
-        shelfPanel = new javax.swing.JPanel();
-        first1 = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        middle1 = new javax.swing.JPanel();
-        jPanel8 = new javax.swing.JPanel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jComboBox3 = new javax.swing.JComboBox<>();
-        jComboBox4 = new javax.swing.JComboBox<>();
-        jButton4 = new javax.swing.JButton();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel11 = new javax.swing.JLabel();
-        last1 = new javax.swing.JScrollPane();
-        jTable3 = new javax.swing.JTable();
-        jTable3.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));    
-        jTable3.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
-        InventoryTab = new javax.swing.JPanel();
-        inventoryPanel = new javax.swing.JPanel();
-        first2 = new javax.swing.JPanel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        middle2 = new javax.swing.JPanel();
-        jPanel9 = new javax.swing.JPanel();
-        jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
-        jComboBox5 = new javax.swing.JComboBox<>();
-        jComboBox6 = new javax.swing.JComboBox<>();
-        jButton5 = new javax.swing.JButton();
-        jTextField3 = new javax.swing.JTextField();
-        jLabel16 = new javax.swing.JLabel();
-        last2 = new javax.swing.JScrollPane();
-        jTable4 = new javax.swing.JTable();
-        jTable4.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));    
-        jTable4.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
-        supplierTab = new javax.swing.JPanel();
-        supplierPanel = new javax.swing.JPanel();
-        first3 = new javax.swing.JPanel();
-        jLabel17 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        middle3 = new javax.swing.JPanel();
-        jPanel10 = new javax.swing.JPanel();
-        jLabel19 = new javax.swing.JLabel();
-        jLabel20 = new javax.swing.JLabel();
-        jComboBox7 = new javax.swing.JComboBox<>();
-        jComboBox8 = new javax.swing.JComboBox<>();
-        jButton6 = new javax.swing.JButton();
-        jTextField4 = new javax.swing.JTextField();
-        jLabel21 = new javax.swing.JLabel();
-        last3 = new javax.swing.JScrollPane();
-        jTable5 = new javax.swing.JTable();
-        jTable5.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));  
-        jTable5.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        scr_product = new javax.swing.JScrollPane();
+        tbl_product = new javax.swing.JTable();
+        tbl_product.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));  
+        tbl_product.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        pnl_shelfTab = new javax.swing.JPanel();
+        pnl_shelf = new javax.swing.JPanel();
+        pnl_shelfHeader = new javax.swing.JPanel();
+        lbl_shelfTitle = new javax.swing.JLabel();
+        lbl_shelfSubtitle = new javax.swing.JLabel();
+        pnl_shelfToolbar = new javax.swing.JPanel();
+        lbl_shelfSearch = new javax.swing.JLabel();
+        txt_shelfSearch = new javax.swing.JTextField();
+        pnl_shelfFilters = new javax.swing.JPanel();
+        lbl_shelfLocation = new javax.swing.JLabel();
+        cmb_shelfLocation = new javax.swing.JComboBox<>();
+        lbl_shelfStatus = new javax.swing.JLabel();
+        cmb_shelfStatus = new javax.swing.JComboBox<>();
+        btn_addShelf = new javax.swing.JButton();
+        scr_shelf = new javax.swing.JScrollPane();
+        tbl_shelf = new javax.swing.JTable();
+        tbl_shelf.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));    
+        tbl_shelf.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        pnl_inventoryTab = new javax.swing.JPanel();
+        pnl_inventory = new javax.swing.JPanel();
+        pnl_inventoryHeader = new javax.swing.JPanel();
+        lbl_inventoryTitle = new javax.swing.JLabel();
+        lbl_inventorySubtitle = new javax.swing.JLabel();
+        pnl_inventoryToolbar = new javax.swing.JPanel();
+        lbl_inventorySearch = new javax.swing.JLabel();
+        txt_inventorySearch = new javax.swing.JTextField();
+        pnl_inventoryFilters = new javax.swing.JPanel();
+        lbl_inventoryLocation = new javax.swing.JLabel();
+        lbl_inventoryRestock = new javax.swing.JLabel();
+        cmb_inventoryLocation = new javax.swing.JComboBox<>();
+        cmb_inventoryRestockMonth = new javax.swing.JComboBox<>();
+        btn_addInventory = new javax.swing.JButton();
+        scr_inventory = new javax.swing.JScrollPane();
+        tbl_inventory = new javax.swing.JTable();
+        tbl_inventory.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));    
+        tbl_inventory.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        pnl_supplierTab = new javax.swing.JPanel();
+        pnl_supplier = new javax.swing.JPanel();
+        pnl_supplierHeader = new javax.swing.JPanel();
+        lbl_supplierTitle = new javax.swing.JLabel();
+        lbl_supplierSubtitle = new javax.swing.JLabel();
+        pnl_supplierToolbar = new javax.swing.JPanel();
+        lbl_supplierSearch = new javax.swing.JLabel();
+        txt_supplierSearch = new javax.swing.JTextField();
+        pnl_supplierFilters = new javax.swing.JPanel();
+        lbl_supplierAddress = new javax.swing.JLabel();
+        cmb_supplierAddress = new javax.swing.JComboBox<>();
+        lbl_supplierStatus = new javax.swing.JLabel();
+        cmb_supplierStatus = new javax.swing.JComboBox<>();
+        btn_addSupplier = new javax.swing.JButton();
+        scr_supplier = new javax.swing.JScrollPane();
+        tbl_supplier = new javax.swing.JTable();
+        tbl_supplier.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));  
+        tbl_supplier.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
 
         javax.swing.GroupLayout jFrame1Layout = new javax.swing.GroupLayout(jFrame1.getContentPane());
         jFrame1.getContentPane().setLayout(jFrame1Layout);
@@ -126,154 +126,154 @@ public class MainView extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
 
-        jPanel6.setBackground(new java.awt.Color(3, 148, 130));
-        jPanel6.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        jPanel6.setPreferredSize(new java.awt.Dimension(900, 70));
+        pnl_header.setBackground(new java.awt.Color(3, 148, 130));
+        pnl_header.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_header.setPreferredSize(new java.awt.Dimension(900, 70));
 
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Untitled design (16).png"))); // NOI18N
-        jLabel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jLabel5.setPreferredSize(new java.awt.Dimension(76, 72));
+        lbl_logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Untitled design (16).png"))); // NOI18N
+        lbl_logo.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        lbl_logo.setPreferredSize(new java.awt.Dimension(76, 72));
 
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 460, javax.swing.GroupLayout.PREFERRED_SIZE)
+        javax.swing.GroupLayout pnl_headerLayout = new javax.swing.GroupLayout(pnl_header);
+        pnl_header.setLayout(pnl_headerLayout);
+        pnl_headerLayout.setHorizontalGroup(
+            pnl_headerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_headerLayout.createSequentialGroup()
+                .addComponent(lbl_logo, javax.swing.GroupLayout.PREFERRED_SIZE, 460, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 440, Short.MAX_VALUE))
         );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+        pnl_headerLayout.setVerticalGroup(
+            pnl_headerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(lbl_logo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
-        jTabbedPane1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        tabs_main.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        productTab.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_productTab.setBackground(new java.awt.Color(245, 247, 251));
 
-        productPanel.setBackground(new java.awt.Color(245, 247, 251));
-        productPanel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        productPanel.setPreferredSize(new java.awt.Dimension(874, 452));
+        pnl_product.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_product.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_product.setPreferredSize(new java.awt.Dimension(874, 452));
 
-        first.setBackground(new java.awt.Color(245, 247, 251));
-        first.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        first.setRequestFocusEnabled(false);
+        pnl_productHeader.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_productHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_productHeader.setRequestFocusEnabled(false);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel2.setText("Product Management");
+        lbl_productTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lbl_productTitle.setText("Product Management");
 
-        jLabel6.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel6.setText("Manage product records, including codes, names, categories, descriptions, prices, and discontinued status");
+        lbl_productSubtitle.setForeground(new java.awt.Color(102, 102, 102));
+        lbl_productSubtitle.setText("Manage product records, including codes, names, categories, descriptions, prices, and discontinued status");
 
-        javax.swing.GroupLayout firstLayout = new javax.swing.GroupLayout(first);
-        first.setLayout(firstLayout);
-        firstLayout.setHorizontalGroup(
-            firstLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(firstLayout.createSequentialGroup()
-                .addGroup(firstLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel6))
+        javax.swing.GroupLayout pnl_productHeaderLayout = new javax.swing.GroupLayout(pnl_productHeader);
+        pnl_productHeader.setLayout(pnl_productHeaderLayout);
+        pnl_productHeaderLayout.setHorizontalGroup(
+            pnl_productHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productHeaderLayout.createSequentialGroup()
+                .addGroup(pnl_productHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbl_productTitle)
+                    .addComponent(lbl_productSubtitle))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
-        firstLayout.setVerticalGroup(
-            firstLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(firstLayout.createSequentialGroup()
-                .addComponent(jLabel2)
+        pnl_productHeaderLayout.setVerticalGroup(
+            pnl_productHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productHeaderLayout.createSequentialGroup()
+                .addComponent(lbl_productTitle)
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel6))
+                .addComponent(lbl_productSubtitle))
         );
 
-        middle.setBackground(new java.awt.Color(255, 255, 255));
-        middle.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        pnl_productToolbar.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_productToolbar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel7.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        jPanel7.setPreferredSize(new java.awt.Dimension(500, 22));
+        lbl_productSearch.setBackground(new java.awt.Color(255, 255, 255));
+        lbl_productSearch.setText("Search");
+        lbl_productSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        jLabel3.setText("Category:");
+        txt_productSearch.setForeground(new java.awt.Color(204, 204, 204));
+        txt_productSearch.setText("name...");
+        txt_productSearch.setPreferredSize(new java.awt.Dimension(65, 22));
+        txt_productSearch.addActionListener(this::txt_productSearchActionPerformed);
 
-        jLabel4.setText("Status:");
+        pnl_productFilters.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_productFilters.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_productFilters.setPreferredSize(new java.awt.Dimension(500, 22));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Snacks", "Beverages", "Confectionery", "Personal Care", "Souvenirs" }));
-        jComboBox1.setPreferredSize(new java.awt.Dimension(110, 20));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        lbl_productCategory.setText("Category:");
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Discontinued" }));
-        jComboBox2.setPreferredSize(new java.awt.Dimension(105, 20));
-        jComboBox2.addActionListener(this::jComboBox2ActionPerformed);
+        cmb_productCategory.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Snacks", "Beverages", "Confectionery", "Personal Care", "Souvenirs" }));
+        cmb_productCategory.setPreferredSize(new java.awt.Dimension(110, 20));
+        cmb_productCategory.addActionListener(this::cmb_productCategoryActionPerformed);
+
+        lbl_productStatus.setText("Status:");
+
+        cmb_productStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Discontinued" }));
+        cmb_productStatus.setPreferredSize(new java.awt.Dimension(105, 20));
+        cmb_productStatus.addActionListener(this::cmb_productStatusActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(3, 148, 130));
         jButton3.setForeground(new java.awt.Color(255, 255, 255));
         jButton3.setText("+ Add Product");
         jButton3.setPreferredSize(new java.awt.Dimension(110, 25));
 
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_productFiltersLayout = new javax.swing.GroupLayout(pnl_productFilters);
+        pnl_productFilters.setLayout(pnl_productFiltersLayout);
+        pnl_productFiltersLayout.setHorizontalGroup(
+            pnl_productFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productFiltersLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel3)
+                .addComponent(lbl_productCategory)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_productCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel4)
+                .addComponent(lbl_productStatus)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_productStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
+        pnl_productFiltersLayout.setVerticalGroup(
+            pnl_productFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnl_productFiltersLayout.createSequentialGroup()
                 .addContainerGap(11, Short.MAX_VALUE)
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnl_productFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_productCategory)
+                    .addComponent(cmb_productCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_productStatus)
+                    .addComponent(cmb_productStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10))
         );
 
-        jTextField1.setForeground(new java.awt.Color(204, 204, 204));
-        jTextField1.setText("name...");
-        jTextField1.setPreferredSize(new java.awt.Dimension(65, 22));
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-
-        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Search");
-        jLabel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
-
-        javax.swing.GroupLayout middleLayout = new javax.swing.GroupLayout(middle);
-        middle.setLayout(middleLayout);
-        middleLayout.setHorizontalGroup(
-            middleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middleLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_productToolbarLayout = new javax.swing.GroupLayout(pnl_productToolbar);
+        pnl_productToolbar.setLayout(pnl_productToolbarLayout);
+        pnl_productToolbarLayout.setHorizontalGroup(
+            pnl_productToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productToolbarLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1)
+                .addComponent(lbl_productSearch)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_productSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
+                .addComponent(pnl_productFilters, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        middleLayout.setVerticalGroup(
-            middleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middleLayout.createSequentialGroup()
-                .addGroup(middleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(middleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+        pnl_productToolbarLayout.setVerticalGroup(
+            pnl_productToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productToolbarLayout.createSequentialGroup()
+                .addGroup(pnl_productToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnl_productToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lbl_productSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txt_productSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnl_productFilters, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        last.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        scr_product.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jTable2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tbl_product.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        tbl_product.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -281,179 +281,179 @@ public class MainView extends javax.swing.JFrame {
                 "Product Code", "Name", "Category", "Description", "Price", "Status", ""
             }
         ));
-        jTable2.getTableHeader().setReorderingAllowed(false);
-        last.setViewportView(jTable2);
-        if (jTable2.getColumnModel().getColumnCount() > 0) {
-            jTable2.getColumnModel().getColumn(6).setMinWidth(40);
-            jTable2.getColumnModel().getColumn(6).setPreferredWidth(40);
-            jTable2.getColumnModel().getColumn(6).setMaxWidth(40);
+        tbl_product.getTableHeader().setReorderingAllowed(false);
+        scr_product.setViewportView(tbl_product);
+        if (tbl_product.getColumnModel().getColumnCount() > 0) {
+            tbl_product.getColumnModel().getColumn(6).setMinWidth(40);
+            tbl_product.getColumnModel().getColumn(6).setPreferredWidth(40);
+            tbl_product.getColumnModel().getColumn(6).setMaxWidth(40);
         }
 
-        javax.swing.GroupLayout productPanelLayout = new javax.swing.GroupLayout(productPanel);
-        productPanel.setLayout(productPanelLayout);
-        productPanelLayout.setHorizontalGroup(
-            productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(last)
-            .addComponent(middle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(first, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        javax.swing.GroupLayout pnl_productLayout = new javax.swing.GroupLayout(pnl_product);
+        pnl_product.setLayout(pnl_productLayout);
+        pnl_productLayout.setHorizontalGroup(
+            pnl_productLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scr_product)
+            .addComponent(pnl_productToolbar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnl_productHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        productPanelLayout.setVerticalGroup(
-            productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(productPanelLayout.createSequentialGroup()
+        pnl_productLayout.setVerticalGroup(
+            pnl_productLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(first, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_productHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(middle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_productToolbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(last, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
+                .addComponent(scr_product, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout productTabLayout = new javax.swing.GroupLayout(productTab);
-        productTab.setLayout(productTabLayout);
-        productTabLayout.setHorizontalGroup(
-            productTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(productTabLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_productTabLayout = new javax.swing.GroupLayout(pnl_productTab);
+        pnl_productTab.setLayout(pnl_productTabLayout);
+        pnl_productTabLayout.setHorizontalGroup(
+            pnl_productTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productTabLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
-                .addComponent(productPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_product, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10))
         );
-        productTabLayout.setVerticalGroup(
-            productTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(productTabLayout.createSequentialGroup()
+        pnl_productTabLayout.setVerticalGroup(
+            pnl_productTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_productTabLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(productPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_product, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(11, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Product", productTab);
+        tabs_main.addTab("Product", pnl_productTab);
 
-        shelfTab.setBackground(new java.awt.Color(245, 247, 251));
-        shelfTab.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_shelfTab.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_shelfTab.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
-        shelfPanel.setBackground(new java.awt.Color(245, 247, 251));
-        shelfPanel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        shelfPanel.setPreferredSize(new java.awt.Dimension(874, 452));
+        pnl_shelf.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_shelf.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_shelf.setPreferredSize(new java.awt.Dimension(874, 452));
 
-        first1.setBackground(new java.awt.Color(245, 247, 251));
-        first1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        first1.setRequestFocusEnabled(false);
+        pnl_shelfHeader.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_shelfHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_shelfHeader.setRequestFocusEnabled(false);
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel7.setText("Shelf Management");
+        lbl_shelfTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lbl_shelfTitle.setText("Shelf Management");
 
-        jLabel8.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel8.setText("Manage shelf locations and monitor stock levels, capacity, status, and the last restocked date of each shelf");
+        lbl_shelfSubtitle.setForeground(new java.awt.Color(102, 102, 102));
+        lbl_shelfSubtitle.setText("Manage shelf locations and monitor stock levels, capacity, status, and the last restocked date of each shelf");
 
-        javax.swing.GroupLayout first1Layout = new javax.swing.GroupLayout(first1);
-        first1.setLayout(first1Layout);
-        first1Layout.setHorizontalGroup(
-            first1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(first1Layout.createSequentialGroup()
-                .addGroup(first1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel8))
+        javax.swing.GroupLayout pnl_shelfHeaderLayout = new javax.swing.GroupLayout(pnl_shelfHeader);
+        pnl_shelfHeader.setLayout(pnl_shelfHeaderLayout);
+        pnl_shelfHeaderLayout.setHorizontalGroup(
+            pnl_shelfHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfHeaderLayout.createSequentialGroup()
+                .addGroup(pnl_shelfHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbl_shelfTitle)
+                    .addComponent(lbl_shelfSubtitle))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
-        first1Layout.setVerticalGroup(
-            first1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(first1Layout.createSequentialGroup()
-                .addComponent(jLabel7)
+        pnl_shelfHeaderLayout.setVerticalGroup(
+            pnl_shelfHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfHeaderLayout.createSequentialGroup()
+                .addComponent(lbl_shelfTitle)
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel8))
+                .addComponent(lbl_shelfSubtitle))
         );
 
-        middle1.setBackground(new java.awt.Color(255, 255, 255));
-        middle1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        pnl_shelfToolbar.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_shelfToolbar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        jPanel8.setPreferredSize(new java.awt.Dimension(500, 22));
+        lbl_shelfSearch.setBackground(new java.awt.Color(255, 255, 255));
+        lbl_shelfSearch.setText("Search");
+        lbl_shelfSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        jLabel9.setText("Location:");
+        txt_shelfSearch.setForeground(new java.awt.Color(204, 204, 204));
+        txt_shelfSearch.setText("name...");
+        txt_shelfSearch.setPreferredSize(new java.awt.Dimension(65, 22));
+        txt_shelfSearch.addActionListener(this::txt_shelfSearchActionPerformed);
 
-        jLabel10.setText("Status:");
+        pnl_shelfFilters.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_shelfFilters.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_shelfFilters.setPreferredSize(new java.awt.Dimension(500, 22));
 
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "A1-A", "A1-B", "A1-C", "A2-A", "A2-B", "A2-C", "A3-A", "A3-B", "A3-C" }));
-        jComboBox3.setPreferredSize(new java.awt.Dimension(110, 20));
-        jComboBox3.addActionListener(this::jComboBox3ActionPerformed);
+        lbl_shelfLocation.setText("Location:");
 
-        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Inactive" }));
-        jComboBox4.setPreferredSize(new java.awt.Dimension(105, 20));
-        jComboBox4.addActionListener(this::jComboBox4ActionPerformed);
+        cmb_shelfLocation.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "A1-A", "A1-B", "A1-C", "A2-A", "A2-B", "A2-C", "A3-A", "A3-B", "A3-C" }));
+        cmb_shelfLocation.setPreferredSize(new java.awt.Dimension(110, 20));
+        cmb_shelfLocation.addActionListener(this::cmb_shelfLocationActionPerformed);
 
-        jButton4.setBackground(new java.awt.Color(3, 148, 130));
-        jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setText("+ Add Product");
-        jButton4.setPreferredSize(new java.awt.Dimension(110, 25));
+        lbl_shelfStatus.setText("Status:");
 
-        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
-        jPanel8.setLayout(jPanel8Layout);
-        jPanel8Layout.setHorizontalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
+        cmb_shelfStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Inactive" }));
+        cmb_shelfStatus.setPreferredSize(new java.awt.Dimension(105, 20));
+        cmb_shelfStatus.addActionListener(this::cmb_shelfStatusActionPerformed);
+
+        btn_addShelf.setBackground(new java.awt.Color(3, 148, 130));
+        btn_addShelf.setForeground(new java.awt.Color(255, 255, 255));
+        btn_addShelf.setText("+ Add Product");
+        btn_addShelf.setPreferredSize(new java.awt.Dimension(110, 25));
+
+        javax.swing.GroupLayout pnl_shelfFiltersLayout = new javax.swing.GroupLayout(pnl_shelfFilters);
+        pnl_shelfFilters.setLayout(pnl_shelfFiltersLayout);
+        pnl_shelfFiltersLayout.setHorizontalGroup(
+            pnl_shelfFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfFiltersLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel9)
+                .addComponent(lbl_shelfLocation)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_shelfLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel10)
+                .addComponent(lbl_shelfStatus)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_shelfStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_addShelf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-        jPanel8Layout.setVerticalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
+        pnl_shelfFiltersLayout.setVerticalGroup(
+            pnl_shelfFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnl_shelfFiltersLayout.createSequentialGroup()
                 .addContainerGap(11, Short.MAX_VALUE)
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9)
-                    .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel10)
-                    .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnl_shelfFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_shelfLocation)
+                    .addComponent(cmb_shelfLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_shelfStatus)
+                    .addComponent(cmb_shelfStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_addShelf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10))
         );
 
-        jTextField2.setForeground(new java.awt.Color(204, 204, 204));
-        jTextField2.setText("name...");
-        jTextField2.setPreferredSize(new java.awt.Dimension(65, 22));
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-
-        jLabel11.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel11.setText("Search");
-        jLabel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
-
-        javax.swing.GroupLayout middle1Layout = new javax.swing.GroupLayout(middle1);
-        middle1.setLayout(middle1Layout);
-        middle1Layout.setHorizontalGroup(
-            middle1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middle1Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_shelfToolbarLayout = new javax.swing.GroupLayout(pnl_shelfToolbar);
+        pnl_shelfToolbar.setLayout(pnl_shelfToolbarLayout);
+        pnl_shelfToolbarLayout.setHorizontalGroup(
+            pnl_shelfToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfToolbarLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel11)
+                .addComponent(lbl_shelfSearch)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_shelfSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
+                .addComponent(pnl_shelfFilters, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        middle1Layout.setVerticalGroup(
-            middle1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middle1Layout.createSequentialGroup()
-                .addGroup(middle1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(middle1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+        pnl_shelfToolbarLayout.setVerticalGroup(
+            pnl_shelfToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfToolbarLayout.createSequentialGroup()
+                .addGroup(pnl_shelfToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnl_shelfToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lbl_shelfSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txt_shelfSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnl_shelfFilters, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        last1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        scr_shelf.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jTable3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
-        jTable3.setModel(new javax.swing.table.DefaultTableModel(
+        tbl_shelf.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        tbl_shelf.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -461,179 +461,179 @@ public class MainView extends javax.swing.JFrame {
                 "Shelf ID", "Location (Aisle no. + Position)", "Product Code", "Quantity", "Capacity", "Status", "Last Restocked", ""
             }
         ));
-        jTable3.getTableHeader().setReorderingAllowed(false);
-        last1.setViewportView(jTable3);
-        if (jTable3.getColumnModel().getColumnCount() > 0) {
-            jTable3.getColumnModel().getColumn(7).setMinWidth(40);
-            jTable3.getColumnModel().getColumn(7).setPreferredWidth(40);
-            jTable3.getColumnModel().getColumn(7).setMaxWidth(40);
+        tbl_shelf.getTableHeader().setReorderingAllowed(false);
+        scr_shelf.setViewportView(tbl_shelf);
+        if (tbl_shelf.getColumnModel().getColumnCount() > 0) {
+            tbl_shelf.getColumnModel().getColumn(7).setMinWidth(40);
+            tbl_shelf.getColumnModel().getColumn(7).setPreferredWidth(40);
+            tbl_shelf.getColumnModel().getColumn(7).setMaxWidth(40);
         }
 
-        javax.swing.GroupLayout shelfPanelLayout = new javax.swing.GroupLayout(shelfPanel);
-        shelfPanel.setLayout(shelfPanelLayout);
-        shelfPanelLayout.setHorizontalGroup(
-            shelfPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(last1)
-            .addComponent(middle1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(first1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        javax.swing.GroupLayout pnl_shelfLayout = new javax.swing.GroupLayout(pnl_shelf);
+        pnl_shelf.setLayout(pnl_shelfLayout);
+        pnl_shelfLayout.setHorizontalGroup(
+            pnl_shelfLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scr_shelf)
+            .addComponent(pnl_shelfToolbar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnl_shelfHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        shelfPanelLayout.setVerticalGroup(
-            shelfPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(shelfPanelLayout.createSequentialGroup()
+        pnl_shelfLayout.setVerticalGroup(
+            pnl_shelfLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(first1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_shelfHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(middle1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_shelfToolbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(last1, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
+                .addComponent(scr_shelf, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout shelfTabLayout = new javax.swing.GroupLayout(shelfTab);
-        shelfTab.setLayout(shelfTabLayout);
-        shelfTabLayout.setHorizontalGroup(
-            shelfTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(shelfTabLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_shelfTabLayout = new javax.swing.GroupLayout(pnl_shelfTab);
+        pnl_shelfTab.setLayout(pnl_shelfTabLayout);
+        pnl_shelfTabLayout.setHorizontalGroup(
+            pnl_shelfTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfTabLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
-                .addComponent(shelfPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_shelf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10))
         );
-        shelfTabLayout.setVerticalGroup(
-            shelfTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(shelfTabLayout.createSequentialGroup()
+        pnl_shelfTabLayout.setVerticalGroup(
+            pnl_shelfTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_shelfTabLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(shelfPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_shelf, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(11, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Shelf", shelfTab);
+        tabs_main.addTab("Shelf", pnl_shelfTab);
 
-        InventoryTab.setBackground(new java.awt.Color(245, 247, 251));
-        InventoryTab.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_inventoryTab.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_inventoryTab.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
-        inventoryPanel.setBackground(new java.awt.Color(245, 247, 251));
-        inventoryPanel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        inventoryPanel.setPreferredSize(new java.awt.Dimension(874, 452));
+        pnl_inventory.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_inventory.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_inventory.setPreferredSize(new java.awt.Dimension(874, 452));
 
-        first2.setBackground(new java.awt.Color(245, 247, 251));
-        first2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        first2.setRequestFocusEnabled(false);
+        pnl_inventoryHeader.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_inventoryHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_inventoryHeader.setRequestFocusEnabled(false);
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel12.setText("Inventory Management");
+        lbl_inventoryTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lbl_inventoryTitle.setText("Inventory Management");
 
-        jLabel13.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel13.setText("Track stock quantities, inventory locations, supplier sources, expiration dates, and restock dates for all products");
+        lbl_inventorySubtitle.setForeground(new java.awt.Color(102, 102, 102));
+        lbl_inventorySubtitle.setText("Track stock quantities, inventory locations, supplier sources, expiration dates, and restock dates for all products");
 
-        javax.swing.GroupLayout first2Layout = new javax.swing.GroupLayout(first2);
-        first2.setLayout(first2Layout);
-        first2Layout.setHorizontalGroup(
-            first2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(first2Layout.createSequentialGroup()
-                .addGroup(first2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel12)
-                    .addComponent(jLabel13))
+        javax.swing.GroupLayout pnl_inventoryHeaderLayout = new javax.swing.GroupLayout(pnl_inventoryHeader);
+        pnl_inventoryHeader.setLayout(pnl_inventoryHeaderLayout);
+        pnl_inventoryHeaderLayout.setHorizontalGroup(
+            pnl_inventoryHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryHeaderLayout.createSequentialGroup()
+                .addGroup(pnl_inventoryHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbl_inventoryTitle)
+                    .addComponent(lbl_inventorySubtitle))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
-        first2Layout.setVerticalGroup(
-            first2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(first2Layout.createSequentialGroup()
-                .addComponent(jLabel12)
+        pnl_inventoryHeaderLayout.setVerticalGroup(
+            pnl_inventoryHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryHeaderLayout.createSequentialGroup()
+                .addComponent(lbl_inventoryTitle)
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel13))
+                .addComponent(lbl_inventorySubtitle))
         );
 
-        middle2.setBackground(new java.awt.Color(255, 255, 255));
-        middle2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        pnl_inventoryToolbar.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_inventoryToolbar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        jPanel9.setPreferredSize(new java.awt.Dimension(500, 22));
+        lbl_inventorySearch.setBackground(new java.awt.Color(255, 255, 255));
+        lbl_inventorySearch.setText("Search");
+        lbl_inventorySearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        jLabel14.setText("Location:");
+        txt_inventorySearch.setForeground(new java.awt.Color(204, 204, 204));
+        txt_inventorySearch.setText("name...");
+        txt_inventorySearch.setPreferredSize(new java.awt.Dimension(65, 22));
+        txt_inventorySearch.addActionListener(this::txt_inventorySearchActionPerformed);
 
-        jLabel15.setText("Restock Date:");
+        pnl_inventoryFilters.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_inventoryFilters.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_inventoryFilters.setPreferredSize(new java.awt.Dimension(500, 22));
 
-        jComboBox5.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Warehouse A", "Warehouse B", "Storage Room", "Cold Storage" }));
-        jComboBox5.setPreferredSize(new java.awt.Dimension(110, 20));
-        jComboBox5.addActionListener(this::jComboBox5ActionPerformed);
+        lbl_inventoryLocation.setText("Location:");
 
-        jComboBox6.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }));
-        jComboBox6.setPreferredSize(new java.awt.Dimension(105, 20));
-        jComboBox6.addActionListener(this::jComboBox6ActionPerformed);
+        lbl_inventoryRestock.setText("Restock Date:");
 
-        jButton5.setBackground(new java.awt.Color(3, 148, 130));
-        jButton5.setForeground(new java.awt.Color(255, 255, 255));
-        jButton5.setText("+ Add Product");
-        jButton5.setPreferredSize(new java.awt.Dimension(110, 25));
+        cmb_inventoryLocation.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Warehouse A", "Warehouse B", "Storage Room", "Cold Storage" }));
+        cmb_inventoryLocation.setPreferredSize(new java.awt.Dimension(110, 20));
+        cmb_inventoryLocation.addActionListener(this::cmb_inventoryLocationActionPerformed);
 
-        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
-        jPanel9.setLayout(jPanel9Layout);
-        jPanel9Layout.setHorizontalGroup(
-            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel9Layout.createSequentialGroup()
+        cmb_inventoryRestockMonth.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }));
+        cmb_inventoryRestockMonth.setPreferredSize(new java.awt.Dimension(105, 20));
+        cmb_inventoryRestockMonth.addActionListener(this::cmb_inventoryRestockMonthActionPerformed);
+
+        btn_addInventory.setBackground(new java.awt.Color(3, 148, 130));
+        btn_addInventory.setForeground(new java.awt.Color(255, 255, 255));
+        btn_addInventory.setText("+ Add Product");
+        btn_addInventory.setPreferredSize(new java.awt.Dimension(110, 25));
+
+        javax.swing.GroupLayout pnl_inventoryFiltersLayout = new javax.swing.GroupLayout(pnl_inventoryFilters);
+        pnl_inventoryFilters.setLayout(pnl_inventoryFiltersLayout);
+        pnl_inventoryFiltersLayout.setHorizontalGroup(
+            pnl_inventoryFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryFiltersLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel14)
+                .addComponent(lbl_inventoryLocation)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_inventoryLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel15)
+                .addComponent(lbl_inventoryRestock)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_inventoryRestockMonth, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
-                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_addInventory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-        jPanel9Layout.setVerticalGroup(
-            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel9Layout.createSequentialGroup()
+        pnl_inventoryFiltersLayout.setVerticalGroup(
+            pnl_inventoryFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnl_inventoryFiltersLayout.createSequentialGroup()
                 .addContainerGap(11, Short.MAX_VALUE)
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel14)
-                    .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel15)
-                    .addComponent(jComboBox6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnl_inventoryFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_inventoryLocation)
+                    .addComponent(cmb_inventoryLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_inventoryRestock)
+                    .addComponent(cmb_inventoryRestockMonth, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_addInventory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10))
         );
 
-        jTextField3.setForeground(new java.awt.Color(204, 204, 204));
-        jTextField3.setText("name...");
-        jTextField3.setPreferredSize(new java.awt.Dimension(65, 22));
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
-
-        jLabel16.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel16.setText("Search");
-        jLabel16.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
-
-        javax.swing.GroupLayout middle2Layout = new javax.swing.GroupLayout(middle2);
-        middle2.setLayout(middle2Layout);
-        middle2Layout.setHorizontalGroup(
-            middle2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middle2Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_inventoryToolbarLayout = new javax.swing.GroupLayout(pnl_inventoryToolbar);
+        pnl_inventoryToolbar.setLayout(pnl_inventoryToolbarLayout);
+        pnl_inventoryToolbarLayout.setHorizontalGroup(
+            pnl_inventoryToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryToolbarLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel16)
+                .addComponent(lbl_inventorySearch)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_inventorySearch, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
+                .addComponent(pnl_inventoryFilters, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        middle2Layout.setVerticalGroup(
-            middle2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middle2Layout.createSequentialGroup()
-                .addGroup(middle2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(middle2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+        pnl_inventoryToolbarLayout.setVerticalGroup(
+            pnl_inventoryToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryToolbarLayout.createSequentialGroup()
+                .addGroup(pnl_inventoryToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnl_inventoryToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lbl_inventorySearch, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txt_inventorySearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnl_inventoryFilters, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        last2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        scr_inventory.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jTable4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
-        jTable4.setModel(new javax.swing.table.DefaultTableModel(
+        tbl_inventory.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        tbl_inventory.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -641,179 +641,179 @@ public class MainView extends javax.swing.JFrame {
                 "Inventory ID", "Product Code", "Supplier ID", "Quantity", "Inventory", "Location", "Expiration Date", "Restock Date", ""
             }
         ));
-        jTable4.getTableHeader().setReorderingAllowed(false);
-        last2.setViewportView(jTable4);
-        if (jTable4.getColumnModel().getColumnCount() > 0) {
-            jTable4.getColumnModel().getColumn(8).setMinWidth(40);
-            jTable4.getColumnModel().getColumn(8).setPreferredWidth(40);
-            jTable4.getColumnModel().getColumn(8).setMaxWidth(40);
+        tbl_inventory.getTableHeader().setReorderingAllowed(false);
+        scr_inventory.setViewportView(tbl_inventory);
+        if (tbl_inventory.getColumnModel().getColumnCount() > 0) {
+            tbl_inventory.getColumnModel().getColumn(8).setMinWidth(40);
+            tbl_inventory.getColumnModel().getColumn(8).setPreferredWidth(40);
+            tbl_inventory.getColumnModel().getColumn(8).setMaxWidth(40);
         }
 
-        javax.swing.GroupLayout inventoryPanelLayout = new javax.swing.GroupLayout(inventoryPanel);
-        inventoryPanel.setLayout(inventoryPanelLayout);
-        inventoryPanelLayout.setHorizontalGroup(
-            inventoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(last2)
-            .addComponent(middle2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(first2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        javax.swing.GroupLayout pnl_inventoryLayout = new javax.swing.GroupLayout(pnl_inventory);
+        pnl_inventory.setLayout(pnl_inventoryLayout);
+        pnl_inventoryLayout.setHorizontalGroup(
+            pnl_inventoryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scr_inventory)
+            .addComponent(pnl_inventoryToolbar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnl_inventoryHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        inventoryPanelLayout.setVerticalGroup(
-            inventoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(inventoryPanelLayout.createSequentialGroup()
+        pnl_inventoryLayout.setVerticalGroup(
+            pnl_inventoryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(first2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_inventoryHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(middle2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_inventoryToolbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(last2, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
+                .addComponent(scr_inventory, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout InventoryTabLayout = new javax.swing.GroupLayout(InventoryTab);
-        InventoryTab.setLayout(InventoryTabLayout);
-        InventoryTabLayout.setHorizontalGroup(
-            InventoryTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(InventoryTabLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_inventoryTabLayout = new javax.swing.GroupLayout(pnl_inventoryTab);
+        pnl_inventoryTab.setLayout(pnl_inventoryTabLayout);
+        pnl_inventoryTabLayout.setHorizontalGroup(
+            pnl_inventoryTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryTabLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
-                .addComponent(inventoryPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_inventory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10))
         );
-        InventoryTabLayout.setVerticalGroup(
-            InventoryTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(InventoryTabLayout.createSequentialGroup()
+        pnl_inventoryTabLayout.setVerticalGroup(
+            pnl_inventoryTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_inventoryTabLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(inventoryPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_inventory, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(11, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Inventory", InventoryTab);
+        tabs_main.addTab("Inventory", pnl_inventoryTab);
 
-        supplierTab.setBackground(new java.awt.Color(245, 247, 251));
-        supplierTab.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_supplierTab.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_supplierTab.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
-        supplierPanel.setBackground(new java.awt.Color(245, 247, 251));
-        supplierPanel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        supplierPanel.setPreferredSize(new java.awt.Dimension(874, 452));
+        pnl_supplier.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_supplier.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        pnl_supplier.setPreferredSize(new java.awt.Dimension(874, 452));
 
-        first3.setBackground(new java.awt.Color(245, 247, 251));
-        first3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        first3.setRequestFocusEnabled(false);
+        pnl_supplierHeader.setBackground(new java.awt.Color(245, 247, 251));
+        pnl_supplierHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_supplierHeader.setRequestFocusEnabled(false);
 
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel17.setText("Supplier Management");
+        lbl_supplierTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lbl_supplierTitle.setText("Supplier Management");
 
-        jLabel18.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel18.setText("Manage supplier records, including contact numbers, email addresses, business addresses, and active status");
+        lbl_supplierSubtitle.setForeground(new java.awt.Color(102, 102, 102));
+        lbl_supplierSubtitle.setText("Manage supplier records, including contact numbers, email addresses, business addresses, and active status");
 
-        javax.swing.GroupLayout first3Layout = new javax.swing.GroupLayout(first3);
-        first3.setLayout(first3Layout);
-        first3Layout.setHorizontalGroup(
-            first3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(first3Layout.createSequentialGroup()
-                .addGroup(first3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel17)
-                    .addComponent(jLabel18))
+        javax.swing.GroupLayout pnl_supplierHeaderLayout = new javax.swing.GroupLayout(pnl_supplierHeader);
+        pnl_supplierHeader.setLayout(pnl_supplierHeaderLayout);
+        pnl_supplierHeaderLayout.setHorizontalGroup(
+            pnl_supplierHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierHeaderLayout.createSequentialGroup()
+                .addGroup(pnl_supplierHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbl_supplierTitle)
+                    .addComponent(lbl_supplierSubtitle))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
-        first3Layout.setVerticalGroup(
-            first3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(first3Layout.createSequentialGroup()
-                .addComponent(jLabel17)
+        pnl_supplierHeaderLayout.setVerticalGroup(
+            pnl_supplierHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierHeaderLayout.createSequentialGroup()
+                .addComponent(lbl_supplierTitle)
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel18))
+                .addComponent(lbl_supplierSubtitle))
         );
 
-        middle3.setBackground(new java.awt.Color(255, 255, 255));
-        middle3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        pnl_supplierToolbar.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_supplierToolbar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jPanel10.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel10.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        jPanel10.setPreferredSize(new java.awt.Dimension(500, 22));
+        lbl_supplierSearch.setBackground(new java.awt.Color(255, 255, 255));
+        lbl_supplierSearch.setText("Search");
+        lbl_supplierSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        jLabel19.setText("Address:");
+        txt_supplierSearch.setForeground(new java.awt.Color(204, 204, 204));
+        txt_supplierSearch.setText("name...");
+        txt_supplierSearch.setPreferredSize(new java.awt.Dimension(65, 22));
+        txt_supplierSearch.addActionListener(this::txt_supplierSearchActionPerformed);
 
-        jLabel20.setText("Status:");
+        pnl_supplierFilters.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_supplierFilters.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pnl_supplierFilters.setPreferredSize(new java.awt.Dimension(500, 22));
 
-        jComboBox7.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Manila", "Quezon City", "Makati", "Pasig", "Taguig" }));
-        jComboBox7.setPreferredSize(new java.awt.Dimension(110, 20));
-        jComboBox7.addActionListener(this::jComboBox7ActionPerformed);
+        lbl_supplierAddress.setText("Address:");
 
-        jComboBox8.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Inactive" }));
-        jComboBox8.setPreferredSize(new java.awt.Dimension(105, 20));
-        jComboBox8.addActionListener(this::jComboBox8ActionPerformed);
+        cmb_supplierAddress.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Manila", "Quezon City", "Makati", "Pasig", "Taguig" }));
+        cmb_supplierAddress.setPreferredSize(new java.awt.Dimension(110, 20));
+        cmb_supplierAddress.addActionListener(this::cmb_supplierAddressActionPerformed);
 
-        jButton6.setBackground(new java.awt.Color(3, 148, 130));
-        jButton6.setForeground(new java.awt.Color(255, 255, 255));
-        jButton6.setText("+ Add Product");
-        jButton6.setPreferredSize(new java.awt.Dimension(110, 25));
+        lbl_supplierStatus.setText("Status:");
 
-        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
-        jPanel10.setLayout(jPanel10Layout);
-        jPanel10Layout.setHorizontalGroup(
-            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel10Layout.createSequentialGroup()
+        cmb_supplierStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Inactive" }));
+        cmb_supplierStatus.setPreferredSize(new java.awt.Dimension(105, 20));
+        cmb_supplierStatus.addActionListener(this::cmb_supplierStatusActionPerformed);
+
+        btn_addSupplier.setBackground(new java.awt.Color(3, 148, 130));
+        btn_addSupplier.setForeground(new java.awt.Color(255, 255, 255));
+        btn_addSupplier.setText("+ Add Product");
+        btn_addSupplier.setPreferredSize(new java.awt.Dimension(110, 25));
+
+        javax.swing.GroupLayout pnl_supplierFiltersLayout = new javax.swing.GroupLayout(pnl_supplierFilters);
+        pnl_supplierFilters.setLayout(pnl_supplierFiltersLayout);
+        pnl_supplierFiltersLayout.setHorizontalGroup(
+            pnl_supplierFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierFiltersLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel19)
+                .addComponent(lbl_supplierAddress)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_supplierAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel20)
+                .addComponent(lbl_supplierStatus)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmb_supplierStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_addSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-        jPanel10Layout.setVerticalGroup(
-            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
+        pnl_supplierFiltersLayout.setVerticalGroup(
+            pnl_supplierFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnl_supplierFiltersLayout.createSequentialGroup()
                 .addContainerGap(11, Short.MAX_VALUE)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel19)
-                    .addComponent(jComboBox7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel20)
-                    .addComponent(jComboBox8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnl_supplierFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_supplierAddress)
+                    .addComponent(cmb_supplierAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_supplierStatus)
+                    .addComponent(cmb_supplierStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_addSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10))
         );
 
-        jTextField4.setForeground(new java.awt.Color(204, 204, 204));
-        jTextField4.setText("name...");
-        jTextField4.setPreferredSize(new java.awt.Dimension(65, 22));
-        jTextField4.addActionListener(this::jTextField4ActionPerformed);
-
-        jLabel21.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel21.setText("Search");
-        jLabel21.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
-
-        javax.swing.GroupLayout middle3Layout = new javax.swing.GroupLayout(middle3);
-        middle3.setLayout(middle3Layout);
-        middle3Layout.setHorizontalGroup(
-            middle3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middle3Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_supplierToolbarLayout = new javax.swing.GroupLayout(pnl_supplierToolbar);
+        pnl_supplierToolbar.setLayout(pnl_supplierToolbarLayout);
+        pnl_supplierToolbarLayout.setHorizontalGroup(
+            pnl_supplierToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierToolbarLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel21)
+                .addComponent(lbl_supplierSearch)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_supplierSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
+                .addComponent(pnl_supplierFilters, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        middle3Layout.setVerticalGroup(
-            middle3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(middle3Layout.createSequentialGroup()
-                .addGroup(middle3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(middle3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+        pnl_supplierToolbarLayout.setVerticalGroup(
+            pnl_supplierToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierToolbarLayout.createSequentialGroup()
+                .addGroup(pnl_supplierToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnl_supplierToolbarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lbl_supplierSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txt_supplierSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnl_supplierFilters, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        last3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        scr_supplier.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
 
-        jTable5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
-        jTable5.setModel(new javax.swing.table.DefaultTableModel(
+        tbl_supplier.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 236, 239)));
+        tbl_supplier.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -821,118 +821,118 @@ public class MainView extends javax.swing.JFrame {
                 "Supplier ID", "Name", "Contact Number", "Email", "Address", "Status", ""
             }
         ));
-        jTable5.getTableHeader().setReorderingAllowed(false);
-        last3.setViewportView(jTable5);
-        if (jTable5.getColumnModel().getColumnCount() > 0) {
-            jTable5.getColumnModel().getColumn(6).setMinWidth(40);
-            jTable5.getColumnModel().getColumn(6).setPreferredWidth(40);
-            jTable5.getColumnModel().getColumn(6).setMaxWidth(40);
+        tbl_supplier.getTableHeader().setReorderingAllowed(false);
+        scr_supplier.setViewportView(tbl_supplier);
+        if (tbl_supplier.getColumnModel().getColumnCount() > 0) {
+            tbl_supplier.getColumnModel().getColumn(6).setMinWidth(40);
+            tbl_supplier.getColumnModel().getColumn(6).setPreferredWidth(40);
+            tbl_supplier.getColumnModel().getColumn(6).setMaxWidth(40);
         }
 
-        javax.swing.GroupLayout supplierPanelLayout = new javax.swing.GroupLayout(supplierPanel);
-        supplierPanel.setLayout(supplierPanelLayout);
-        supplierPanelLayout.setHorizontalGroup(
-            supplierPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(last3)
-            .addComponent(middle3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(first3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        javax.swing.GroupLayout pnl_supplierLayout = new javax.swing.GroupLayout(pnl_supplier);
+        pnl_supplier.setLayout(pnl_supplierLayout);
+        pnl_supplierLayout.setHorizontalGroup(
+            pnl_supplierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scr_supplier)
+            .addComponent(pnl_supplierToolbar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnl_supplierHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        supplierPanelLayout.setVerticalGroup(
-            supplierPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(supplierPanelLayout.createSequentialGroup()
+        pnl_supplierLayout.setVerticalGroup(
+            pnl_supplierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(first3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_supplierHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(middle3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_supplierToolbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(last3, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
+                .addComponent(scr_supplier, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout supplierTabLayout = new javax.swing.GroupLayout(supplierTab);
-        supplierTab.setLayout(supplierTabLayout);
-        supplierTabLayout.setHorizontalGroup(
-            supplierTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(supplierTabLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnl_supplierTabLayout = new javax.swing.GroupLayout(pnl_supplierTab);
+        pnl_supplierTab.setLayout(pnl_supplierTabLayout);
+        pnl_supplierTabLayout.setHorizontalGroup(
+            pnl_supplierTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierTabLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
-                .addComponent(supplierPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_supplier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10))
         );
-        supplierTabLayout.setVerticalGroup(
-            supplierTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(supplierTabLayout.createSequentialGroup()
+        pnl_supplierTabLayout.setVerticalGroup(
+            pnl_supplierTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnl_supplierTabLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(supplierPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_supplier, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(11, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Supplier", supplierTab);
+        tabs_main.addTab("Supplier", pnl_supplierTab);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(jTabbedPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+            .addComponent(pnl_header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(tabs_main, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnl_header, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTabbedPane1))
+                .addComponent(tabs_main))
         );
 
         pack();
     }// </editor-fold>                        
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void txt_productSearchActionPerformed(java.awt.event.ActionEvent evt) {                                                  
         // TODO add your handling code here:
-    }                                           
+    }                                                 
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_productCategoryActionPerformed(java.awt.event.ActionEvent evt) {                                                    
         // TODO add your handling code here:
-    }                                          
+    }                                                   
 
-    private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_productStatusActionPerformed(java.awt.event.ActionEvent evt) {                                                  
         // TODO add your handling code here:
-    }                                          
+    }                                                 
 
-    private void jComboBox3ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_shelfLocationActionPerformed(java.awt.event.ActionEvent evt) {                                                  
         // TODO add your handling code here:
-    }                                          
+    }                                                 
 
-    private void jComboBox4ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_shelfStatusActionPerformed(java.awt.event.ActionEvent evt) {                                                
         // TODO add your handling code here:
-    }                                          
+    }                                               
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void txt_shelfSearchActionPerformed(java.awt.event.ActionEvent evt) {                                                
         // TODO add your handling code here:
-    }                                           
+    }                                               
 
-    private void jComboBox5ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_inventoryLocationActionPerformed(java.awt.event.ActionEvent evt) {                                                      
         // TODO add your handling code here:
-    }                                          
+    }                                                     
 
-    private void jComboBox6ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_inventoryRestockMonthActionPerformed(java.awt.event.ActionEvent evt) {                                                          
         // TODO add your handling code here:
-    }                                          
+    }                                                         
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void txt_inventorySearchActionPerformed(java.awt.event.ActionEvent evt) {                                                    
         // TODO add your handling code here:
-    }                                           
+    }                                                   
 
-    private void jComboBox7ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_supplierAddressActionPerformed(java.awt.event.ActionEvent evt) {                                                    
         // TODO add your handling code here:
-    }                                          
+    }                                                   
 
-    private void jComboBox8ActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void cmb_supplierStatusActionPerformed(java.awt.event.ActionEvent evt) {                                                   
         // TODO add your handling code here:
-    }                                          
+    }                                                  
 
-    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void txt_supplierSearchActionPerformed(java.awt.event.ActionEvent evt) {                                                   
         // TODO add your handling code here:
-    }                                           
+    }                                                  
 
     /**
      * @param args the command line arguments
@@ -960,75 +960,75 @@ public class MainView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify                     
-    private javax.swing.JPanel InventoryTab;
-    private javax.swing.JPanel first;
-    private javax.swing.JPanel first1;
-    private javax.swing.JPanel first2;
-    private javax.swing.JPanel first3;
-    private javax.swing.JPanel inventoryPanel;
+    private javax.swing.JButton btn_addInventory;
+    private javax.swing.JButton btn_addShelf;
+    private javax.swing.JButton btn_addSupplier;
+    private javax.swing.JComboBox<String> cmb_inventoryLocation;
+    private javax.swing.JComboBox<String> cmb_inventoryRestockMonth;
+    private javax.swing.JComboBox<String> cmb_productCategory;
+    private javax.swing.JComboBox<String> cmb_productStatus;
+    private javax.swing.JComboBox<String> cmb_shelfLocation;
+    private javax.swing.JComboBox<String> cmb_shelfStatus;
+    private javax.swing.JComboBox<String> cmb_supplierAddress;
+    private javax.swing.JComboBox<String> cmb_supplierStatus;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JComboBox<String> jComboBox3;
-    private javax.swing.JComboBox<String> jComboBox4;
-    private javax.swing.JComboBox<String> jComboBox5;
-    private javax.swing.JComboBox<String> jComboBox6;
-    private javax.swing.JComboBox<String> jComboBox7;
-    private javax.swing.JComboBox<String> jComboBox8;
     private javax.swing.JFrame jFrame1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel10;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
-    private javax.swing.JPanel jPanel9;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
-    private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTable jTable2;
-    private javax.swing.JTable jTable3;
-    private javax.swing.JTable jTable4;
-    private javax.swing.JTable jTable5;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JScrollPane last;
-    private javax.swing.JScrollPane last1;
-    private javax.swing.JScrollPane last2;
-    private javax.swing.JScrollPane last3;
-    private javax.swing.JPanel middle;
-    private javax.swing.JPanel middle1;
-    private javax.swing.JPanel middle2;
-    private javax.swing.JPanel middle3;
-    private javax.swing.JPanel productPanel;
-    private javax.swing.JPanel productTab;
-    private javax.swing.JPanel shelfPanel;
-    private javax.swing.JPanel shelfTab;
-    private javax.swing.JPanel supplierPanel;
-    private javax.swing.JPanel supplierTab;
+    private javax.swing.JLabel lbl_inventoryLocation;
+    private javax.swing.JLabel lbl_inventoryRestock;
+    private javax.swing.JLabel lbl_inventorySearch;
+    private javax.swing.JLabel lbl_inventorySubtitle;
+    private javax.swing.JLabel lbl_inventoryTitle;
+    private javax.swing.JLabel lbl_logo;
+    private javax.swing.JLabel lbl_productCategory;
+    private javax.swing.JLabel lbl_productSearch;
+    private javax.swing.JLabel lbl_productStatus;
+    private javax.swing.JLabel lbl_productSubtitle;
+    private javax.swing.JLabel lbl_productTitle;
+    private javax.swing.JLabel lbl_shelfLocation;
+    private javax.swing.JLabel lbl_shelfSearch;
+    private javax.swing.JLabel lbl_shelfStatus;
+    private javax.swing.JLabel lbl_shelfSubtitle;
+    private javax.swing.JLabel lbl_shelfTitle;
+    private javax.swing.JLabel lbl_supplierAddress;
+    private javax.swing.JLabel lbl_supplierSearch;
+    private javax.swing.JLabel lbl_supplierStatus;
+    private javax.swing.JLabel lbl_supplierSubtitle;
+    private javax.swing.JLabel lbl_supplierTitle;
+    private javax.swing.JPanel pnl_header;
+    private javax.swing.JPanel pnl_inventory;
+    private javax.swing.JPanel pnl_inventoryFilters;
+    private javax.swing.JPanel pnl_inventoryHeader;
+    private javax.swing.JPanel pnl_inventoryTab;
+    private javax.swing.JPanel pnl_inventoryToolbar;
+    private javax.swing.JPanel pnl_product;
+    private javax.swing.JPanel pnl_productFilters;
+    private javax.swing.JPanel pnl_productHeader;
+    private javax.swing.JPanel pnl_productTab;
+    private javax.swing.JPanel pnl_productToolbar;
+    private javax.swing.JPanel pnl_shelf;
+    private javax.swing.JPanel pnl_shelfFilters;
+    private javax.swing.JPanel pnl_shelfHeader;
+    private javax.swing.JPanel pnl_shelfTab;
+    private javax.swing.JPanel pnl_shelfToolbar;
+    private javax.swing.JPanel pnl_supplier;
+    private javax.swing.JPanel pnl_supplierFilters;
+    private javax.swing.JPanel pnl_supplierHeader;
+    private javax.swing.JPanel pnl_supplierTab;
+    private javax.swing.JPanel pnl_supplierToolbar;
+    private javax.swing.JScrollPane scr_inventory;
+    private javax.swing.JScrollPane scr_product;
+    private javax.swing.JScrollPane scr_shelf;
+    private javax.swing.JScrollPane scr_supplier;
+    private javax.swing.JTabbedPane tabs_main;
+    private javax.swing.JTable tbl_inventory;
+    private javax.swing.JTable tbl_product;
+    private javax.swing.JTable tbl_shelf;
+    private javax.swing.JTable tbl_supplier;
+    private javax.swing.JTextField txt_inventorySearch;
+    private javax.swing.JTextField txt_productSearch;
+    private javax.swing.JTextField txt_shelfSearch;
+    private javax.swing.JTextField txt_supplierSearch;
     // End of variables declaration                   
 }
