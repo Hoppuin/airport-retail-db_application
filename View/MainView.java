@@ -34,8 +34,6 @@ public class MainView extends javax.swing.JFrame {
     private void initComponents() {
 
         jFrame1 = new javax.swing.JFrame();
-        jSeparator1 = new javax.swing.JSeparator();
-        jSeparator2 = new javax.swing.JSeparator();
         pnl_header = new javax.swing.JPanel();
         lbl_logo = new javax.swing.JLabel();
         tabs_main = new javax.swing.JTabbedPane();
@@ -973,8 +971,6 @@ public class MainView extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmb_supplierStatus;
     private javax.swing.JButton jButton3;
     private javax.swing.JFrame jFrame1;
-    private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JSeparator jSeparator2;
     private javax.swing.JLabel lbl_inventoryLocation;
     private javax.swing.JLabel lbl_inventoryRestock;
     private javax.swing.JLabel lbl_inventorySearch;
