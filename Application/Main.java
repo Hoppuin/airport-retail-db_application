@@ -19,22 +19,26 @@ import View.AddProductDialog;
 import View.AddShelfDialog;
 import View.AddSupplierDialog;
 
+// Import Controllers Here
+import Controller.MainController;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Testing DB Connection...");
         Database.connectDB();
-        
         com.formdev.flatlaf.FlatLightLaf.setup();
         
-        // try dialog windows eto yung for the adding of data
+        MainView view = new MainView();
+        new MainController(view);
+        view.setVisible(true);
+        /* try dialog windows eto yung for the adding of data
 
         new AddProductDialog(null, true).setVisible(true);
         new AddShelfDialog(null, true).setVisible(true);
         new AddInventoryDialog(null, true).setVisible(true);
         new AddSupplierDialog(null, true).setVisible(true);
+        */
 
-
-        new MainView().setVisible(true);
 
         // testingm
         // Product p = new Product(0, "Test Item", "Snacks", "Test description", 99.50, false);

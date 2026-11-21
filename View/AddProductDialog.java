@@ -21,6 +21,26 @@ public class AddProductDialog extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+    
+    // Getters so that ProductController can read AddProductDialog inputs
+    public String getProductCode() { 
+        return txt_productCode.getText().trim(); 
+    }
+    public String getProductName() { 
+        return txt_name.getText().trim(); 
+    }
+    public String getCategory() { 
+        return (String) cmb_category.getSelectedItem(); 
+    }
+    public String getPriceText() { 
+        return txt_unitPrice.getText().trim(); 
+    }
+    public String getDescriptionText() { 
+        return txt_description.getText().trim(); 
+    }
+    public javax.swing.JButton getAddButton() { 
+        return btn_add; 
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -106,7 +126,7 @@ public class AddProductDialog extends javax.swing.JDialog {
 
         lbl_category.setText("Category:");
 
-        cmb_category.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Snacks", "Beverages", "Confectionery", "Personal", "Care", "Souvenirs" }));
+        cmb_category.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Snacks", "Beverages", "Confectionery", "Personal Care", "Souvenirs" }));
         cmb_category.setPreferredSize(new java.awt.Dimension(70, 30));
 
         lbl_unitPrice.setText("Unit Price (PHP):");
@@ -233,6 +253,7 @@ public class AddProductDialog extends javax.swing.JDialog {
 
     private void btn_cancelActionPerformed(java.awt.event.ActionEvent evt) {                                           
         // TODO add your handling code here:
+        dispose();
     }                                          
 
     private void txt_productCodeActionPerformed(java.awt.event.ActionEvent evt) {                                                

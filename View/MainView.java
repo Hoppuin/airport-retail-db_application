@@ -10,6 +10,7 @@
 
 package View;
 import java.awt.Dimension;
+import java.util.function.IntConsumer;
 
 public class MainView extends javax.swing.JFrame {
     
@@ -22,6 +23,21 @@ public class MainView extends javax.swing.JFrame {
         initComponents();
         pack();
         setMinimumSize(new Dimension(915, 585));
+    }
+
+    public void setProductEditListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_product, 6, "/images/pencil.png", listener);
+    }
+
+    // Fills the product table
+    public void setProductRows(java.util.List<Object[]> rows) {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_product.getModel();
+        model.setRowCount(0);
+        for (Object[] r : rows) model.addRow(r);
+    }
+    // Click Handler for the Button
+    public void setAddProductListener(java.awt.event.ActionListener listener) {
+        btn_addProduct.addActionListener(listener);
     }
 
     /**
@@ -50,7 +66,7 @@ public class MainView extends javax.swing.JFrame {
         cmb_productCategory = new javax.swing.JComboBox<>();
         lbl_productStatus = new javax.swing.JLabel();
         cmb_productStatus = new javax.swing.JComboBox<>();
-        jButton3 = new javax.swing.JButton();
+        btn_addProduct = new javax.swing.JButton();
         scr_product = new javax.swing.JScrollPane();
         tbl_product = new javax.swing.JTable();
         tbl_product.getTableHeader().setBackground(new java.awt.Color(3, 148, 130));  
@@ -209,10 +225,10 @@ public class MainView extends javax.swing.JFrame {
         cmb_productStatus.setPreferredSize(new java.awt.Dimension(105, 20));
         cmb_productStatus.addActionListener(this::cmb_productStatusActionPerformed);
 
-        jButton3.setBackground(new java.awt.Color(3, 148, 130));
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("+ Add Product");
-        jButton3.setPreferredSize(new java.awt.Dimension(110, 25));
+        btn_addProduct.setBackground(new java.awt.Color(3, 148, 130));
+        btn_addProduct.setForeground(new java.awt.Color(255, 255, 255));
+        btn_addProduct.setText("+ Add Product");
+        btn_addProduct.setPreferredSize(new java.awt.Dimension(110, 25));
 
         javax.swing.GroupLayout pnl_productFiltersLayout = new javax.swing.GroupLayout(pnl_productFilters);
         pnl_productFilters.setLayout(pnl_productFiltersLayout);
@@ -228,7 +244,7 @@ public class MainView extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cmb_productStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_addProduct, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         pnl_productFiltersLayout.setVerticalGroup(
@@ -240,7 +256,7 @@ public class MainView extends javax.swing.JFrame {
                     .addComponent(cmb_productCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbl_productStatus)
                     .addComponent(cmb_productStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btn_addProduct, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10))
         );
 
@@ -969,7 +985,7 @@ public class MainView extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmb_shelfStatus;
     private javax.swing.JComboBox<String> cmb_supplierAddress;
     private javax.swing.JComboBox<String> cmb_supplierStatus;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton btn_addProduct;
     private javax.swing.JFrame jFrame1;
     private javax.swing.JLabel lbl_inventoryLocation;
     private javax.swing.JLabel lbl_inventoryRestock;
