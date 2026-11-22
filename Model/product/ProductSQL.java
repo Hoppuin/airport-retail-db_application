@@ -34,6 +34,33 @@ public class ProductSQL {
         }
     }
 
+    public void update(Product product) {
+        List<Product> list = new ArrayList<>();
+        StringBuilder query = new StringBuilder();
+        query.append("UPDATE product SET product_name = ?, product_category = ?, description = ?, unit_price = ?, discontinued = ? ");
+        query.append("WHERE product_code = ? ");
+        
+        Connection c = Database.getConnection();
+        if (c == null) {
+            System.out.println("No database connection.");
+            return;
+        }
+
+        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
+
+            pstmt.setString(1, product.getName());
+            pstmt.setString(2, product.getCategory());
+            pstmt.setString(3, product.getDescription());
+            pstmt.setDouble(4, product.getPrice());
+            pstmt.setBoolean(5, product.isDiscontinued());
+            pstmt.setInt(6, product.getProductCode());
+            pstmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
     public List<Product> getAllProducts() {
         List<Product> list = new ArrayList<>();
         StringBuilder query = new StringBuilder();
