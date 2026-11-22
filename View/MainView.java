@@ -41,6 +41,17 @@ public class MainView extends javax.swing.JFrame {
         model.setRowCount(0);
         for (Object[] r : rows) model.addRow(r);
     }
+    // Returns all values of one product table row
+    public Object[] getProductRow(int row) {
+        javax.swing.table.TableModel m = tbl_product.getModel();
+        Object[] r = new Object[m.getColumnCount()];
+
+        for (int i = 0; i < r.length; i++) {
+            r[i] = m.getValueAt(row, i);
+        }
+
+        return r;
+    }
     // Click Handler for the Button
     public void setAddProductListener(java.awt.event.ActionListener listener) {
         btn_addProduct.addActionListener(listener);
