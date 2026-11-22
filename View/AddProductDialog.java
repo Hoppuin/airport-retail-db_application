@@ -312,5 +312,18 @@ public class AddProductDialog extends javax.swing.JDialog {
     private javax.swing.JTextField txt_name;
     private javax.swing.JTextField txt_productCode;
     private javax.swing.JTextField txt_unitPrice;
-    // End of variables declaration                   
+    // End of variables declaration     
+    
+    public void setEditMode(String code, String name, String category, String price, String description) {
+        lbl_title.setText("Edit Product");
+        lbl_subtitle.setText("Update the product details below");
+        btn_add.setText("Confirm");
+
+        txt_productCode.setText(code);
+        txt_productCode.setEditable(false);   // keep the code fixed while editing
+        txt_name.setText(name);
+        cmb_category.setSelectedItem(category);
+        txt_unitPrice.setText(price);
+        txt_description.setText(description);
+    }
 }
