@@ -320,10 +320,12 @@ public class AddProductDialog extends javax.swing.JDialog {
         btn_add.setText("Confirm");
 
         txt_productCode.setText(code);
-        txt_productCode.setEditable(false);   // keep the code fixed while editing
+        txt_productCode.setEditable(false);
         txt_name.setText(name);
         cmb_category.setSelectedItem(category);
         txt_unitPrice.setText(price);
         txt_description.setText(description);
     }
 }
+
+// my groupmates need to implement getters and a setEdit mode to change the dialog into an editing mode
