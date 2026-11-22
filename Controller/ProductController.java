@@ -14,7 +14,7 @@ public class ProductController {
 
     public ProductController(MainView view) {
         this.view = view;
-        view.setProductEditListener(row -> System.out.println("Edit row " + row));
+        view.setProductEditListener(this::openEditDialog);
         view.setAddProductListener(e -> openAddDialog());
         loadProducts();
     }
@@ -42,7 +42,8 @@ public class ProductController {
             double price;
             try {
                 price = Double.parseDouble(dialog.getPriceText());
-                if (price < 0) throw new NumberFormatException();
+                if (price < 0) 
+                    throw new NumberFormatException();
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(dialog, "Enter a valid price (e.g. 25.50).");
                 return;
@@ -51,6 +52,46 @@ public class ProductController {
             Product p = new Product(code, name, dialog.getCategory(),
                                     dialog.getDescriptionText(), price, false);
             sql.add(p);
+            loadProducts();
+            dialog.dispose();
+        });
+
+        dialog.setLocationRelativeTo(view);
+        dialog.setVisible(true);
+    }
+
+    private void openEditDialog(int row) {
+        // Row layout: code, name, category, description, price, status
+        Object[] r = view.getProductRow(row);
+
+        AddProductDialog dialog = new AddProductDialog(view, true);
+        dialog.setEditMode(
+            String.valueOf(r[0]), String.valueOf(r[1]), String.valueOf(r[2]),
+            String.valueOf(r[4]), String.valueOf(r[3]));
+
+        dialog.getAddButton().addActionListener(e -> {
+            String name = dialog.getProductName();
+            if (name.isEmpty()) {
+                JOptionPane.showMessageDialog(dialog, "Name is required.");
+                return;
+            }
+
+            double price;
+            try {
+                price = Double.parseDouble(dialog.getPriceText());
+                if (price < 0)
+                    throw new NumberFormatException();
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(dialog, "Enter a valid price (e.g. 25.50).");
+                return;
+            }
+
+            int code = Integer.parseInt(String.valueOf(r[0]));
+            boolean discontinued = "Discontinued".equals(String.valueOf(r[5]));
+
+            Product p = new Product(code, name, dialog.getCategory(),
+                                    dialog.getDescriptionText(), price, discontinued);
+            sql.update(p);   // you need to add update(Product) to ProductSQL
             loadProducts();
             dialog.dispose();
         });
