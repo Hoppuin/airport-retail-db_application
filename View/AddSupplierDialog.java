@@ -97,33 +97,28 @@ public class AddSupplierDialog extends javax.swing.JDialog {
 
         lbl_supplierId.setText("Supplier ID:");
 
-        txt_supplierId.setForeground(new java.awt.Color(204, 204, 204));
-        txt_supplierId.setText("e.g. SUP-001");
+        txt_supplierId.putClientProperty("JTextField.placeholderText", "e.g. SUP-001");
         txt_supplierId.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_supplierId.addActionListener(this::txt_supplierIdActionPerformed);
 
         lbl_name.setText("Name:");
 
-        txt_name.setForeground(new java.awt.Color(204, 204, 204));
-        txt_name.setText("supplier name...");
+        txt_name.putClientProperty("JTextField.placeholderText", "supplier name...");
         txt_name.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_contactNumber.setText("Contact Number:");
 
-        txt_contactNumber.setForeground(new java.awt.Color(204, 204, 204));
-        txt_contactNumber.setText("e.g. 09XX XXX XXXX");
+        txt_contactNumber.putClientProperty("JTextField.placeholderText", "e.g. 09XX XXX XXXX");
         txt_contactNumber.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_email.setText("Email:");
 
-        txt_email.setForeground(new java.awt.Color(204, 204, 204));
-        txt_email.setText("e.g. supplier@gmail.com");
+        txt_email.putClientProperty("JTextField.placeholderText", "e.g. supplier@gmail.com");
         txt_email.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_address.setText("Address:");
 
-        txt_address.setForeground(new java.awt.Color(204, 204, 204));
-        txt_address.setText("street, city...");
+        txt_address.putClientProperty("JTextField.placeholderText", "street, city...");
         txt_address.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_status.setText("Status:");

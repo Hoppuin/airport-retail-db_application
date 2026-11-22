@@ -100,27 +100,23 @@ public class AddInventoryDialog extends javax.swing.JDialog {
 
         lbl_inventoryId.setText("Inventory ID:");
 
-        txt_inventoryId.setForeground(new java.awt.Color(204, 204, 204));
-        txt_inventoryId.setText("e.g. INV-001");
+        txt_inventoryId.putClientProperty("JTextField.placeholderText", "e.g. INV-001");
         txt_inventoryId.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_inventoryId.addActionListener(this::txt_inventoryIdActionPerformed);
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.setForeground(new java.awt.Color(204, 204, 204));
-        txt_productCode.setText("e.g. P-1001");
+        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. P-1001");
         txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_supplierId.setText("Supplier ID:");
 
-        txt_supplierId.setForeground(new java.awt.Color(204, 204, 204));
-        txt_supplierId.setText("e.g. SUP-001");
+        txt_supplierId.putClientProperty("JTextField.placeholderText", "e.g. SUP-001");
         txt_supplierId.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_quantity.setText("Quantity:");
 
-        txt_quantity.setForeground(new java.awt.Color(204, 204, 204));
-        txt_quantity.setText("0");
+        txt_quantity.putClientProperty("JTextField.placeholderText", "0");
         txt_quantity.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_inventoryLocation.setText("Inventory Location:");
@@ -130,14 +126,12 @@ public class AddInventoryDialog extends javax.swing.JDialog {
 
         lbl_expirationDate.setText("Expiration Date:");
 
-        txt_expirationDate.setForeground(new java.awt.Color(204, 204, 204));
-        txt_expirationDate.setText("YYYY-MM-DD");
+        txt_expirationDate.putClientProperty("JTextField.placeholderText", "YYYY-MM-DD");
         txt_expirationDate.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_restockDate.setText("Restock Date:");
 
-        txt_restockDate.setForeground(new java.awt.Color(204, 204, 204));
-        txt_restockDate.setText("YYYY-MM-DD");
+        txt_restockDate.putClientProperty("JTextField.placeholderText", "YYYY-MM-DD");
         txt_restockDate.setPreferredSize(new java.awt.Dimension(70, 25));
 
         javax.swing.GroupLayout pnl_formLayout = new javax.swing.GroupLayout(pnl_form);

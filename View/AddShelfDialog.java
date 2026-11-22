@@ -100,8 +100,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_shelfId.setText("Shelf ID:");
 
-        txt_shelfId.setForeground(new java.awt.Color(204, 204, 204));
-        txt_shelfId.setText("e.g. S-001");
+        txt_shelfId.putClientProperty("JTextField.placeholderText", "e.g. S-001");
         txt_shelfId.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_shelfId.addActionListener(this::txt_shelfIdActionPerformed);
 
@@ -112,8 +111,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.setForeground(new java.awt.Color(204, 204, 204));
-        txt_productCode.setText("e.g. P-1001");
+        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. P-1001");
         txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_status.setText("Status:");
@@ -123,20 +121,18 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_quantity.setText("Quantity:");
 
-        txt_quantity.setForeground(new java.awt.Color(204, 204, 204));
-        txt_quantity.setText("0");
+        txt_quantity.putClientProperty("JTextField.placeholderText", "0");
         txt_quantity.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_capacity.setText("Capacity:");
 
         txt_capacity.setForeground(new java.awt.Color(204, 204, 204));
-        txt_capacity.setText("0");
+        txt_capacity.putClientProperty("JTextField.placeholderText", "0");
         txt_capacity.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_lastRestocked.setText("Last Date Restocked:");
 
-        txt_lastRestocked.setForeground(new java.awt.Color(204, 204, 204));
-        txt_lastRestocked.setText("YYYY-MM-DD");
+        txt_lastRestocked.putClientProperty("JTextField.placeholderText", "YYYY-MM-DD");
         txt_lastRestocked.setPreferredSize(new java.awt.Dimension(70, 25));
 
         javax.swing.GroupLayout pnl_formLayout = new javax.swing.GroupLayout(pnl_form);

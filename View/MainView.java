@@ -21,6 +21,12 @@ public class MainView extends javax.swing.JFrame {
      */
     public MainView() {
         initComponents();
+
+        tbl_product.setDefaultEditor(Object.class, null);
+        tbl_shelf.setDefaultEditor(Object.class, null);
+        tbl_inventory.setDefaultEditor(Object.class, null);
+        tbl_supplier.setDefaultEditor(Object.class, null);
+
         pack();
         setMinimumSize(new Dimension(915, 585));
     }
@@ -204,8 +210,7 @@ public class MainView extends javax.swing.JFrame {
         lbl_productSearch.setText("Search");
         lbl_productSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_productSearch.setForeground(new java.awt.Color(204, 204, 204));
-        txt_productSearch.setText("name...");
+        txt_productSearch.putClientProperty("JTextField.placeholderText", "name...");
         txt_productSearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_productSearch.addActionListener(this::txt_productSearchActionPerformed);
 
@@ -384,8 +389,7 @@ public class MainView extends javax.swing.JFrame {
         lbl_shelfSearch.setText("Search");
         lbl_shelfSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_shelfSearch.setForeground(new java.awt.Color(204, 204, 204));
-        txt_shelfSearch.setText("name...");
+        txt_shelfSearch.putClientProperty("JTextField.placeholderText", "name...");
         txt_shelfSearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_shelfSearch.addActionListener(this::txt_shelfSearchActionPerformed);
 
@@ -564,8 +568,7 @@ public class MainView extends javax.swing.JFrame {
         lbl_inventorySearch.setText("Search");
         lbl_inventorySearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_inventorySearch.setForeground(new java.awt.Color(204, 204, 204));
-        txt_inventorySearch.setText("name...");
+        txt_inventorySearch.putClientProperty("JTextField.placeholderText", "name...");
         txt_inventorySearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_inventorySearch.addActionListener(this::txt_inventorySearchActionPerformed);
 
@@ -744,8 +747,7 @@ public class MainView extends javax.swing.JFrame {
         lbl_supplierSearch.setText("Search");
         lbl_supplierSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_supplierSearch.setForeground(new java.awt.Color(204, 204, 204));
-        txt_supplierSearch.setText("name...");
+        txt_supplierSearch.putClientProperty("JTextField.placeholderText", "name...");
         txt_supplierSearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_supplierSearch.addActionListener(this::txt_supplierSearchActionPerformed);
 

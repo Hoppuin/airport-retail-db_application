@@ -113,15 +113,13 @@ public class AddProductDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.setForeground(new java.awt.Color(204, 204, 204));
-        txt_productCode.setText("e.g. P-1001");
+        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. P-1001");
         txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_productCode.addActionListener(this::txt_productCodeActionPerformed);
 
         lbl_name.setText("Name:");
 
-        txt_name.setForeground(new java.awt.Color(204, 204, 204));
-        txt_name.setText("product name...");
+        txt_name.putClientProperty("JTextField.placeholderText", "product name...");
         txt_name.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_category.setText("Category:");
@@ -131,8 +129,7 @@ public class AddProductDialog extends javax.swing.JDialog {
 
         lbl_unitPrice.setText("Unit Price (PHP):");
 
-        txt_unitPrice.setForeground(new java.awt.Color(204, 204, 204));
-        txt_unitPrice.setText("0.00");
+        txt_unitPrice.putClientProperty("JTextField.placeholderText", "0.00");
         txt_unitPrice.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_description.setText("Description:");
