@@ -31,37 +31,45 @@ public class MainView extends javax.swing.JFrame {
         setMinimumSize(new Dimension(915, 585));
     }
 
+
+
+    // NOTE FOR MY GROUP MEMBERS: LAGAY NIYO HERE YUNG MGA AADD NIYO SA CODE DONT TOUCH YUNG GENERATED NG NETBEANS BELOW THIS
+
+    // -------------------------------------------------- PRODUCT --------------------------------------------------
     // Fills the product table
-    public void setProductRows(java.util.List<Object[]> rows) {
+    public void setProductRowData(java.util.List<Object[]> rowData) {
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_product.getModel();
         model.setRowCount(0);
-        for (Object[] r : rows) model.addRow(r);
+        for (Object[] row : rowData) model.addRow(row);
     }
+
     // Returns all values of one product table row
     public Object[] getProductRow(int row) {
         javax.swing.table.TableModel model = tbl_product.getModel();
-        Object[] rows = new Object[model.getColumnCount()];
+        Object[] rowData = new Object[model.getColumnCount()];
 
-        for (int i = 0; i < rows.length; i++) {
-            rows[i] = model.getValueAt(row, i);
+        for (int i = 0; i < rowData.length; i++) {
+            rowData[i] = model.getValueAt(row, i);
         }
 
-        return rows;
+        return rowData;
     }
 
     // Getters for the filters (to be used by the controller)
     public String getProductSearchText()     { 
         return txt_productSearch.getText().trim(); 
     }
+
     public String getProductCategoryFilter() { 
         return (String)cmb_productCategory.getSelectedItem(); 
     }
+
     public String getProductStatusFilter()   { 
         return (String)cmb_productStatus.getSelectedItem(); 
     }
 
     // Click handler for the search box and filter dropdowns
-    public void setProductFilterListener(Runnable listener) {
+    public void setFilterProductListener(Runnable listener) {
         txt_productSearch.addActionListener(e -> listener.run());
         cmb_productCategory.addActionListener(e -> listener.run());
         cmb_productStatus.addActionListener(e -> listener.run());
@@ -73,14 +81,22 @@ public class MainView extends javax.swing.JFrame {
     }
 
     // Click handler for the edit (pencil) button column
-    public void setProductEditListener(IntConsumer listener) {
+    public void setEditProductListener(IntConsumer listener) {
         EditButtonColumn.install(tbl_product, 6, "/images/pencil.png", listener);
     }
-
     // Click handler for the delete (trash) button column
-    public void setProductDeleteListener(IntConsumer listener) {
+    public void setDeleteProductListener(IntConsumer listener) {
         EditButtonColumn.install(tbl_product, 7, "/images/trash.png", listener);
     }
+
+
+    
+    // -------------------------------------------------- INVENTORY --------------------------------------------------
+    // -------------------------------------------------- SHELF --------------------------------------------------
+    // -------------------------------------------------- SUPPLIER --------------------------------------------------
+
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -246,7 +262,7 @@ public class MainView extends javax.swing.JFrame {
         lbl_productSearch.setText("Search");
         lbl_productSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_productSearch.putClientProperty("JTextField.placeholderText", "name...");
+        txt_productSearch.putClientProperty("JTextField.placeholderText", "name or code...");
         txt_productSearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_productSearch.addActionListener(this::txt_productSearchActionPerformed);
 
@@ -1095,3 +1111,13 @@ public class MainView extends javax.swing.JFrame {
     private javax.swing.JTextField txt_supplierSearch;
     // End of variables declaration                   
 }
+
+
+
+// FOR GROUPMATES: for your tab, add these methods outside the generated code:
+// setXxxRowData(List<Object[]> rowData): clears the table and adds the rows
+// getXxxRow(int row): returns all values of one row
+// getters for your search box and filter dropdowns
+// setFilterXxxListener, setAddXxxListener, setEditXxxListener, setDeleteXxxListener
+// EditButtonColumn.install(...) needs the column index of your pencil and trash columns.
+// Dont change the inside of the premade GUI ng netbeans unless you have to really

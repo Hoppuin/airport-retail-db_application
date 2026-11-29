@@ -10,8 +10,8 @@ public class ProductSQL {
 
     public void add(Product product) {
         StringBuilder query = new StringBuilder();
-        query.append("  INSERT INTO product (product_name, product_category, description, unit_price) "); 
-        query.append("  VALUES (?, ?, ?, ?)");
+        query.append("INSERT INTO product (product_name, product_category, description, unit_price) "); 
+        query.append("VALUES (?, ?, ?, ?) ");
 
         Connection c = Database.getConnection();
         if (c == null) {
@@ -21,18 +21,20 @@ public class ProductSQL {
 
         try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
 
-            pstmt.setString(1, product.getName());
-            pstmt.setString(2, product.getCategory());
+            pstmt.setString(1, product.getProductName());
+            pstmt.setString(2, product.getProductCategory());
             pstmt.setString(3, product.getDescription());
-            pstmt.setDouble(4, product.getPrice());
+            pstmt.setDouble(4, product.getUnitPrice());
             pstmt.executeUpdate();
 
             System.out.println("Product added!");
             
-        } catch (SQLException ex) {
-            ex.printStackTrace();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
+
+
 
     public void delete(int productCode) {
         StringBuilder query = new StringBuilder();
@@ -55,6 +57,8 @@ public class ProductSQL {
         }
     }
     
+
+
     public void update(Product product) {       // for edit
         StringBuilder query = new StringBuilder();
         query.append("UPDATE product SET product_name = ?, product_category = ?, description = ?, unit_price = ?, discontinued = ? ");
@@ -68,10 +72,10 @@ public class ProductSQL {
 
         try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
 
-            pstmt.setString(1, product.getName());
-            pstmt.setString(2, product.getCategory());
+            pstmt.setString(1, product.getProductName());
+            pstmt.setString(2, product.getProductCategory());
             pstmt.setString(3, product.getDescription());
-            pstmt.setDouble(4, product.getPrice());
+            pstmt.setDouble(4, product.getUnitPrice());
             pstmt.setBoolean(5, product.isDiscontinued());
             pstmt.setInt(6, product.getProductCode());
             pstmt.executeUpdate();
@@ -81,41 +85,9 @@ public class ProductSQL {
         }
     }
 
-    public List<Product> getAllProducts() {
-        List<Product> list = new ArrayList<>();
-        StringBuilder query = new StringBuilder();
 
-        query.append("SELECT * ");
-        query.append("FROM product ");
 
-        Connection c = Database.getConnection();
-        if (c == null) {
-            System.out.println("No database connection.");
-            return list;
-        }
-
-        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
-
-            ResultSet rs = pstmt.executeQuery();
-
-            while (rs.next()) {
-                list.add(new Product(
-                    rs.getInt("product_code"), 
-                    rs.getString("product_name"), 
-                    rs.getString("product_category"), 
-                    rs.getString("description"), 
-                    rs.getDouble("unit_price"), 
-                    rs.getBoolean("discontinued")));
-            }
-
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
-
-        return list;
-    }
-
-    public List<Product> getByFilter(String text, String category, String status) {
+    public List<Product> getByFilter(String productName, String productCategory, String status) {
         List<Product> list = new ArrayList<>();
         StringBuilder query = new StringBuilder();
 
@@ -134,13 +106,13 @@ public class ProductSQL {
 
         try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
 
-            String like = "%" + text + "%";
+            String like = "%" + productName + "%";
             boolean discontinued = status.equals("Discontinued");
 
             pstmt.setString(1, like);
             pstmt.setString(2, like);
-            pstmt.setString(3, category);
-            pstmt.setString(4, category);
+            pstmt.setString(3, productCategory);
+            pstmt.setString(4, productCategory);
             pstmt.setString(5, status);
             pstmt.setBoolean(6, discontinued);
 
@@ -156,11 +128,18 @@ public class ProductSQL {
                     rs.getBoolean("discontinued")));
             }
 
-        } catch (SQLException ex) {
-            ex.printStackTrace();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
 
         return list;
     }
 
 }
+
+
+
+// FOR GROUPMATES: make your own SQL class with:
+// add(), update(), delete(), and getByFilter() that takes the search text and filters or something different depending on your filter and try to keep it consistent with mine
+// Use PreparedStatement with ? placeholders. Column names inside the SQL strings use and string builder for sql statements para readable aappend mo lang and always add a space so "xxx "
+// snake_case (unit_price), the Java names stay camelCase. Use "e" for SQLException.

@@ -29,10 +29,10 @@ public class AddProductDialog extends javax.swing.JDialog {
     public String getProductName() { 
         return txt_name.getText().trim(); 
     }
-    public String getCategory() { 
+    public String getProductCategory() { 
         return (String) cmb_category.getSelectedItem(); 
     }
-    public String getPriceText() { 
+    public String getUnitPriceString() { 
         return txt_unitPrice.getText().trim(); 
     }
     public String getDescriptionText() { 
@@ -113,7 +113,7 @@ public class AddProductDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. P-1001");
+        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. 1001");
         txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_productCode.addActionListener(this::txt_productCodeActionPerformed);
 
@@ -314,18 +314,24 @@ public class AddProductDialog extends javax.swing.JDialog {
     private javax.swing.JTextField txt_unitPrice;
     // End of variables declaration     
     
-    public void setEditMode(String code, String name, String category, String price, String description) {
+    public void setEditMode(String productCode, String productName, String productCategory, String unitPrice, String description) {
         lbl_title.setText("Edit Product");
         lbl_subtitle.setText("Update the product details below");
         btn_add.setText("Confirm");
 
-        txt_productCode.setText(code);
+        txt_productCode.setText(productCode);
         txt_productCode.setEditable(false);
-        txt_name.setText(name);
-        cmb_category.setSelectedItem(category);
-        txt_unitPrice.setText(price);
+        txt_name.setText(productName);
+        cmb_category.setSelectedItem(productCategory);
+        txt_unitPrice.setText(unitPrice);
         txt_description.setText(description);
     }
 }
 
-// my groupmates need to implement getters and a setEdit mode to change the dialog into an editing mode
+
+
+// FOR GROUPMATES: make your own dialog with:
+// a getter for every input field (return text with .trim())
+// getAddButton() so the controller can attach the click listener
+// setEditMode(...) that changes the title, subtitle, and button text to "Edit"/"Confirm", p.s. run mine so that you'll get it and press the edit
+// fills the fields with the selected row, and locks the ID/code field (setEditable(false))

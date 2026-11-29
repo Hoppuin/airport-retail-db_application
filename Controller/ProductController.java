@@ -14,13 +14,16 @@ public class ProductController {
 
     public ProductController(MainView view) {
         this.view = view;
-        view.setProductFilterListener(this::loadProducts);
-        view.setProductEditListener(this::openEditDialog);
         view.setAddProductListener(e -> openAddDialog());
-        view.setProductDeleteListener(this::deleteProduct);
+        view.setDeleteProductListener(this::deleteProduct);
+        view.setEditProductListener(this::openEditDialog);
+        view.setFilterProductListener(this::loadProducts);
         loadProducts();
     }
 
+
+
+    // Add
     private void openAddDialog() {
         AddProductDialog dialog = new AddProductDialog(view, true);
 
@@ -43,7 +46,7 @@ public class ProductController {
 
             double price;
             try {
-                price = Double.parseDouble(dialog.getPriceText());
+                price = Double.parseDouble(dialog.getUnitPriceString());
                 if (price < 0) 
                     throw new NumberFormatException();
             } catch (NumberFormatException ex) {
@@ -51,9 +54,9 @@ public class ProductController {
                 return;
             }
 
-            Product p = new Product(code, name, dialog.getCategory(),
+            Product product = new Product(code, name, dialog.getProductCategory(),
                                     dialog.getDescriptionText(), price, false);
-            sql.add(p);
+            sql.add(product);
             loadProducts();
             dialog.dispose();
         });
@@ -62,48 +65,12 @@ public class ProductController {
         dialog.setVisible(true);
     }
 
-    private void openEditDialog(int row) {
-        Object[] rows = view.getProductRow(row);
 
-        AddProductDialog dialog = new AddProductDialog(view, true);
-        dialog.setEditMode(
-            String.valueOf(rows[0]), String.valueOf(rows[1]), String.valueOf(rows[2]),
-            String.valueOf(rows[4]), String.valueOf(rows[3]));
-
-        dialog.getAddButton().addActionListener(e -> {
-            String name = dialog.getProductName();
-            if (name.isEmpty()) {
-                JOptionPane.showMessageDialog(dialog, "Name is required.");
-                return;
-            }
-
-            double price;
-            try {
-                price = Double.parseDouble(dialog.getPriceText());
-                if (price < 0)
-                    throw new NumberFormatException();
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(dialog, "Enter a valid price (e.g. 25.50).");
-                return;
-            }
-
-            int code = Integer.parseInt(String.valueOf(rows[0]));
-            boolean discontinued = "Discontinued".equals(String.valueOf(rows[5]));
-
-            Product product = new Product(code, name, dialog.getCategory(), dialog.getDescriptionText(), price, discontinued);
-            sql.update(product);  
-            loadProducts();
-            dialog.dispose();
-        });
-
-        dialog.setLocationRelativeTo(view);
-        dialog.setVisible(true);
-    }
-
+    // Delete
     private void deleteProduct(int row) {
-        Object[] rows = view.getProductRow(row);
-        int code = Integer.parseInt(String.valueOf(rows[0]));
-        String name = String.valueOf(rows[1]);
+        Object[] rowData = view.getProductRow(row);
+        int code = Integer.parseInt(String.valueOf(rowData[0]));
+        String name = String.valueOf(rowData[1]);
 
         int choice = JOptionPane.showConfirmDialog(view,
                 "Delete \"" + name + "\" (code " + code + ")?\nThis cannot be undone.",
@@ -117,8 +84,52 @@ public class ProductController {
         }
     }
 
+
+
+    // Edit
+    private void openEditDialog(int row) {
+        Object[] rowData = view.getProductRow(row);
+
+        AddProductDialog dialog = new AddProductDialog(view, true);
+        dialog.setEditMode(
+            String.valueOf(rowData[0]), String.valueOf(rowData[1]), String.valueOf(rowData[2]),
+            String.valueOf(rowData[4]), String.valueOf(rowData[3]));
+
+        dialog.getAddButton().addActionListener(e -> {
+            String name = dialog.getProductName();
+            if (name.isEmpty()) {
+                JOptionPane.showMessageDialog(dialog, "Name is required.");
+                return;
+            }
+
+            double price;
+            try {
+                price = Double.parseDouble(dialog.getUnitPriceString());
+                if (price < 0)
+                    throw new NumberFormatException();
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(dialog, "Enter a valid price (e.g. 25.50).");
+                return;
+            }
+
+            int code = Integer.parseInt(String.valueOf(rowData[0]));
+            boolean discontinued = "Discontinued".equals(String.valueOf(rowData[5]));
+
+            Product product = new Product(code, name, dialog.getProductCategory(), dialog.getDescriptionText(), price, discontinued);
+            sql.update(product);  
+            loadProducts();
+            dialog.dispose();
+        });
+
+        dialog.setLocationRelativeTo(view);
+        dialog.setVisible(true);
+    }
+
+
+
+    // Load / Filter
     private void loadProducts() {
-        List<Object[]> rows = new ArrayList<>();
+        List<Object[]> rowData = new ArrayList<>();
         List<Product> products = sql.getByFilter(
 
         view.getProductSearchText(),
@@ -126,17 +137,26 @@ public class ProductController {
         view.getProductStatusFilter());
 
         for (Product product : products) {
-            rows.add(new Object[]{
+            rowData.add(new Object[]{
                 product.getProductCode(),
-                product.getName(),
-                product.getCategory(),
+                product.getProductName(),
+                product.getProductCategory(),
                 product.getDescription(),
-                String.format("%.2f", product.getPrice()),
+                String.format("%.2f", product.getUnitPrice()),
                 product.isDiscontinued() ? "Discontinued" : "Active",
                 null,
                 null
             });
         }
-        view.setProductRows(rows);
+        view.setProductRowData(rowData);
     }
 }
+
+
+
+// FOR GROUPMATES: make your own controller with:
+// constructor: connect the view listeners nasa mainView, then call load method once
+// openAddDialog(), openEditDialog(int row), delete method(int row)
+// load method that gets the filtered list and fills the table with setXxxRowData() naming convention
+// Validate input (empty fields, numbers) before calling the SQL class.
+// Use "ex" for NumberFormatException because "e" is already the button event.
