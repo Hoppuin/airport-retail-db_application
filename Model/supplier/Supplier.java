@@ -7,9 +7,9 @@ public class Supplier
     private String contact_number;
     private String email;
     private String address;
-    private Status status;
+    private SupplierStatus status;
 
-    public Supplier(int supplier_id, String supplier_name, String contact_number, String email, String address, Status status)
+    public Supplier(int supplier_id, String supplier_name, String contact_number, String email, String address, SupplierStatus status)
     {
         this.supplier_id = supplier_id;
         this.supplier_name = supplier_name;
@@ -44,7 +44,7 @@ public class Supplier
         return this.address;
     }
 
-    public Status getStatus()
+    public SupplierStatus getStatus()
     {
         return this.status;
     }
