@@ -17,6 +17,7 @@ public class ProductController {
         view.setProductFilterListener(this::loadProducts);
         view.setProductEditListener(this::openEditDialog);
         view.setAddProductListener(e -> openAddDialog());
+        view.setProductDeleteListener(this::deleteProduct);
         loadProducts();
     }
 
@@ -62,13 +63,12 @@ public class ProductController {
     }
 
     private void openEditDialog(int row) {
-        // Row layout: code, name, category, description, price, status
-        Object[] r = view.getProductRow(row);
+        Object[] rows = view.getProductRow(row);
 
         AddProductDialog dialog = new AddProductDialog(view, true);
         dialog.setEditMode(
-            String.valueOf(r[0]), String.valueOf(r[1]), String.valueOf(r[2]),
-            String.valueOf(r[4]), String.valueOf(r[3]));
+            String.valueOf(rows[0]), String.valueOf(rows[1]), String.valueOf(rows[2]),
+            String.valueOf(rows[4]), String.valueOf(rows[3]));
 
         dialog.getAddButton().addActionListener(e -> {
             String name = dialog.getProductName();
@@ -87,17 +87,34 @@ public class ProductController {
                 return;
             }
 
-            int code = Integer.parseInt(String.valueOf(r[0]));
-            boolean discontinued = "Discontinued".equals(String.valueOf(r[5]));
+            int code = Integer.parseInt(String.valueOf(rows[0]));
+            boolean discontinued = "Discontinued".equals(String.valueOf(rows[5]));
 
-            Product p = new Product(code, name, dialog.getCategory(), dialog.getDescriptionText(), price, discontinued);
-            sql.update(p);  
+            Product product = new Product(code, name, dialog.getCategory(), dialog.getDescriptionText(), price, discontinued);
+            sql.update(product);  
             loadProducts();
             dialog.dispose();
         });
 
         dialog.setLocationRelativeTo(view);
         dialog.setVisible(true);
+    }
+
+    private void deleteProduct(int row) {
+        Object[] rows = view.getProductRow(row);
+        int code = Integer.parseInt(String.valueOf(rows[0]));
+        String name = String.valueOf(rows[1]);
+
+        int choice = JOptionPane.showConfirmDialog(view,
+                "Delete \"" + name + "\" (code " + code + ")?\nThis cannot be undone.",
+                "Confirm Delete",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+
+        if (choice == JOptionPane.YES_OPTION) {
+            sql.delete(code);
+            loadProducts();
+        }
     }
 
     private void loadProducts() {
@@ -116,6 +133,7 @@ public class ProductController {
                 product.getDescription(),
                 String.format("%.2f", product.getPrice()),
                 product.isDiscontinued() ? "Discontinued" : "Active",
+                null,
                 null
             });
         }

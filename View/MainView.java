@@ -31,10 +31,6 @@ public class MainView extends javax.swing.JFrame {
         setMinimumSize(new Dimension(915, 585));
     }
 
-    public void setProductEditListener(IntConsumer listener) {
-        EditButtonColumn.install(tbl_product, 6, "/images/pencil.png", listener);
-    }
-
     // Fills the product table
     public void setProductRows(java.util.List<Object[]> rows) {
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_product.getModel();
@@ -43,17 +39,17 @@ public class MainView extends javax.swing.JFrame {
     }
     // Returns all values of one product table row
     public Object[] getProductRow(int row) {
-        javax.swing.table.TableModel m = tbl_product.getModel();
-        Object[] r = new Object[m.getColumnCount()];
+        javax.swing.table.TableModel model = tbl_product.getModel();
+        Object[] rows = new Object[model.getColumnCount()];
 
-        for (int i = 0; i < r.length; i++) {
-            r[i] = m.getValueAt(row, i);
+        for (int i = 0; i < rows.length; i++) {
+            rows[i] = model.getValueAt(row, i);
         }
 
-        return r;
+        return rows;
     }
 
-    // to pass to controller
+    // Getters for the filters (to be used by the controller)
     public String getProductSearchText()     { 
         return txt_productSearch.getText().trim(); 
     }
@@ -64,16 +60,26 @@ public class MainView extends javax.swing.JFrame {
         return (String)cmb_productStatus.getSelectedItem(); 
     }
 
-    // Click handler for the filters
+    // Click handler for the search box and filter dropdowns
     public void setProductFilterListener(Runnable listener) {
         txt_productSearch.addActionListener(e -> listener.run());
         cmb_productCategory.addActionListener(e -> listener.run());
         cmb_productStatus.addActionListener(e -> listener.run());
     }
 
-    // Click Handler for the Button
+    // Click Handler for the add button
     public void setAddProductListener(java.awt.event.ActionListener listener) {
         btn_addProduct.addActionListener(listener);
+    }
+
+    // Click handler for the edit (pencil) button column
+    public void setProductEditListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_product, 6, "/images/pencil.png", listener);
+    }
+
+    // Click handler for the delete (trash) button column
+    public void setProductDeleteListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_product, 7, "/images/trash.png", listener);
     }
 
     /**
@@ -327,7 +333,7 @@ public class MainView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Product Code", "Name", "Category", "Description", "Price", "Status", ""
+                "Product Code", "Name", "Category", "Description", "Price", "Status", "", ""
             }
         ));
         tbl_product.getTableHeader().setReorderingAllowed(false);
@@ -336,6 +342,9 @@ public class MainView extends javax.swing.JFrame {
             tbl_product.getColumnModel().getColumn(6).setMinWidth(40);
             tbl_product.getColumnModel().getColumn(6).setPreferredWidth(40);
             tbl_product.getColumnModel().getColumn(6).setMaxWidth(40);
+            tbl_product.getColumnModel().getColumn(7).setMinWidth(40);
+            tbl_product.getColumnModel().getColumn(7).setPreferredWidth(40);
+            tbl_product.getColumnModel().getColumn(7).setMaxWidth(40);
         }
 
         javax.swing.GroupLayout pnl_productLayout = new javax.swing.GroupLayout(pnl_product);
@@ -506,7 +515,7 @@ public class MainView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Shelf ID", "Location (Aisle no. + Position)", "Product Code", "Quantity", "Capacity", "Status", "Last Restocked", ""
+                "Shelf ID", "Location (Aisle no. + Position)", "Product Code", "Quantity", "Capacity", "Status", "Last Restocked", "", ""
             }
         ));
         tbl_shelf.getTableHeader().setReorderingAllowed(false);
@@ -515,6 +524,10 @@ public class MainView extends javax.swing.JFrame {
             tbl_shelf.getColumnModel().getColumn(7).setMinWidth(40);
             tbl_shelf.getColumnModel().getColumn(7).setPreferredWidth(40);
             tbl_shelf.getColumnModel().getColumn(7).setMaxWidth(40);
+            tbl_shelf.getColumnModel().getColumn(8).setMinWidth(40);
+            tbl_shelf.getColumnModel().getColumn(8).setPreferredWidth(40);
+            tbl_shelf.getColumnModel().getColumn(8).setMaxWidth(40);
+
         }
 
         javax.swing.GroupLayout pnl_shelfLayout = new javax.swing.GroupLayout(pnl_shelf);
@@ -685,7 +698,7 @@ public class MainView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Inventory ID", "Product Code", "Supplier ID", "Quantity", "Inventory", "Location", "Expiration Date", "Restock Date", ""
+                "Inventory ID", "Product Code", "Supplier ID", "Quantity", "Inventory", "Location", "Expiration Date", "Restock Date", "", ""
             }
         ));
         tbl_inventory.getTableHeader().setReorderingAllowed(false);
@@ -694,6 +707,9 @@ public class MainView extends javax.swing.JFrame {
             tbl_inventory.getColumnModel().getColumn(8).setMinWidth(40);
             tbl_inventory.getColumnModel().getColumn(8).setPreferredWidth(40);
             tbl_inventory.getColumnModel().getColumn(8).setMaxWidth(40);
+            tbl_inventory.getColumnModel().getColumn(9).setMinWidth(40);
+            tbl_inventory.getColumnModel().getColumn(9).setPreferredWidth(40);
+            tbl_inventory.getColumnModel().getColumn(9).setMaxWidth(40);
         }
 
         javax.swing.GroupLayout pnl_inventoryLayout = new javax.swing.GroupLayout(pnl_inventory);
@@ -864,7 +880,7 @@ public class MainView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Supplier ID", "Name", "Contact Number", "Email", "Address", "Status", ""
+                "Supplier ID", "Name", "Contact Number", "Email", "Address", "Status", "", ""
             }
         ));
         tbl_supplier.getTableHeader().setReorderingAllowed(false);
@@ -873,6 +889,9 @@ public class MainView extends javax.swing.JFrame {
             tbl_supplier.getColumnModel().getColumn(6).setMinWidth(40);
             tbl_supplier.getColumnModel().getColumn(6).setPreferredWidth(40);
             tbl_supplier.getColumnModel().getColumn(6).setMaxWidth(40);
+            tbl_supplier.getColumnModel().getColumn(7).setMinWidth(40);
+            tbl_supplier.getColumnModel().getColumn(7).setPreferredWidth(40);
+            tbl_supplier.getColumnModel().getColumn(7).setMaxWidth(40);
         }
 
         javax.swing.GroupLayout pnl_supplierLayout = new javax.swing.GroupLayout(pnl_supplier);

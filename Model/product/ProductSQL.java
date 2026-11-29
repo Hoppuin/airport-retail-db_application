@@ -34,7 +34,28 @@ public class ProductSQL {
         }
     }
 
-    public void update(Product product) {
+    public void delete(int productCode) {
+        StringBuilder query = new StringBuilder();
+        query.append("DELETE FROM product ");
+        query.append("WHERE product_code = ? ");
+
+        Connection c = Database.getConnection();
+        if (c == null) {
+            System.out.println("No database connection.");
+            return;
+        }
+
+        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
+
+            pstmt.setInt(1, productCode);
+            pstmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void update(Product product) {       // for edit
         StringBuilder query = new StringBuilder();
         query.append("UPDATE product SET product_name = ?, product_category = ?, description = ?, unit_price = ?, discontinued = ? ");
         query.append("WHERE product_code = ? ");
@@ -141,4 +162,5 @@ public class ProductSQL {
 
         return list;
     }
+
 }
