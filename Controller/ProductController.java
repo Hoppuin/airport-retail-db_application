@@ -28,19 +28,10 @@ public class ProductController {
         AddProductDialog dialog = new AddProductDialog(view, true);
 
         dialog.getAddButton().addActionListener(e -> {
-            String codeText = dialog.getProductCode();
             String name = dialog.getProductName();
 
-            if (codeText.isEmpty() || name.isEmpty()) {
+            if (name.isEmpty()) {
                 JOptionPane.showMessageDialog(dialog, "Product code and name are required.");
-                return;
-            }
-
-            int code;
-            try {
-                code = Integer.parseInt(codeText);
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(dialog, "Product code must be a whole number.");
                 return;
             }
 
@@ -54,7 +45,7 @@ public class ProductController {
                 return;
             }
 
-            Product product = new Product(code, name, dialog.getProductCategory(),
+            Product product = new Product(0, name, dialog.getProductCategory(),
                                     dialog.getDescriptionText(), price, false);
             sql.add(product);
             loadProducts();
