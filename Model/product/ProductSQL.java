@@ -8,7 +8,7 @@ import java.util.*; // specifically List
 
 public class ProductSQL {
 
-    public void add(Product product) {
+    public boolean add(Product product) {
         StringBuilder query = new StringBuilder();
         query.append("INSERT INTO product (product_name, product_category, description, unit_price) "); 
         query.append("VALUES (?, ?, ?, ?) ");
@@ -16,7 +16,7 @@ public class ProductSQL {
         Connection c = Database.getConnection();
         if (c == null) {
             System.out.println("No database connection.");
-            return;
+            return false;
         }
 
         try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
@@ -28,10 +28,15 @@ public class ProductSQL {
             pstmt.executeUpdate();
 
             System.out.println("Product added!");
+            return true;
             
+        } catch (SQLIntegrityConstraintViolationException e) {
+            return false;
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
+    
     }
 
 
@@ -59,7 +64,7 @@ public class ProductSQL {
     
 
 
-    public void update(Product product) {       // for edit
+    public boolean update(Product product) {       // for edit
         StringBuilder query = new StringBuilder();
         query.append("UPDATE product SET product_name = ?, product_category = ?, description = ?, unit_price = ?, discontinued = ? ");
         query.append("WHERE product_code = ? ");
@@ -67,7 +72,7 @@ public class ProductSQL {
         Connection c = Database.getConnection();
         if (c == null) {
             System.out.println("No database connection.");
-            return;
+            return false;
         }
 
         try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
@@ -80,8 +85,13 @@ public class ProductSQL {
             pstmt.setInt(6, product.getProductCode());
             pstmt.executeUpdate();
 
+            return true;
+
+        } catch (SQLIntegrityConstraintViolationException e) {
+            return false;
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
     }
 

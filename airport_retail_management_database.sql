@@ -29,7 +29,8 @@ CREATE TABLE IF NOT EXISTS `airport_retail_management_database`.`product` (
   `description` VARCHAR(255) NULL,
   `unit_price` DECIMAL(10,2) UNSIGNED NOT NULL,
   `discontinued` TINYINT NOT NULL DEFAULT 0,
-  PRIMARY KEY (`product_code`))
+  PRIMARY KEY (`product_code`),
+  UNIQUE INDEX `uq_product_name` (`product_name` ASC) VISIBLE)
 ENGINE = InnoDB;
 
 

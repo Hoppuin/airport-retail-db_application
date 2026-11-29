@@ -31,7 +31,7 @@ public class ProductController {
             String name = dialog.getProductName();
 
             if (name.isEmpty()) {
-                JOptionPane.showMessageDialog(dialog, "Product code and name are required.");
+                JOptionPane.showMessageDialog(dialog, "Product name is required.");
                 return;
             }
 
@@ -47,7 +47,13 @@ public class ProductController {
 
             Product product = new Product(0, name, dialog.getProductCategory(),
                                     dialog.getDescriptionText(), price, false);
-            sql.add(product);
+
+            // for duplicates
+            if (!sql.add(product)) {
+                JOptionPane.showMessageDialog(dialog, "Could not add product. The name already exist.");
+                return;
+            }
+
             loadProducts();
             dialog.dispose();
         });
@@ -107,7 +113,13 @@ public class ProductController {
             boolean discontinued = "Discontinued".equals(String.valueOf(rowData[5]));
 
             Product product = new Product(code, name, dialog.getProductCategory(), dialog.getDescriptionText(), price, discontinued);
-            sql.update(product);  
+            
+            // for duplicates
+            if (!sql.update(product)) {
+                JOptionPane.showMessageDialog(dialog, "Could not update product. The name may already exist.");
+                return;
+            }
+
             loadProducts();
             dialog.dispose();
         });
