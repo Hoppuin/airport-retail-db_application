@@ -1,52 +1,51 @@
 package Model.supplier;
 
-public class Supplier
+public class Supplier 
 {
-    private int supplier_id;
-    private String supplier_name;
-    private String contact_number;
+    private int supplierId;
+    private String supplierName;
+    private String contactNumber;
     private String email;
     private String address;
     private SupplierStatus status;
 
-    public Supplier(int supplier_id, String supplier_name, String contact_number, String email, String address, SupplierStatus status)
+    public Supplier(int supplierId, String supplierName, String contactNumber, String email, String address, SupplierStatus status) 
     {
-        this.supplier_id = supplier_id;
-        this.supplier_name = supplier_name;
-        this.contact_number = contact_number;
+        this.supplierId = supplierId;
+        this.supplierName = supplierName;
+        this.contactNumber = contactNumber;
         this.email = email;
         this.address = address;
         this.status = status;
     }
 
-    public int getSupplierId()
+    public int getSupplierId() 
     {
-        return this.supplier_id;
+        return this.supplierId;
     }
 
-    public String getSupplierName()
+    public String getSupplierName() 
     {
-        return this.supplier_name;
+        return this.supplierName;
     }
 
-    public String getContactNumber()
+    public String getContactNumber() 
     {
-        return this.contact_number;
+        return this.contactNumber;
     }
 
-    public String getEmail()
+    public String getEmail() 
     {
         return this.email;
     }
 
-    public String getAddress()
+    public String getAddress() 
     {
         return this.address;
     }
 
-    public SupplierStatus getStatus()
+    public SupplierStatus getStatus() 
     {
         return this.status;
     }
-
 }
