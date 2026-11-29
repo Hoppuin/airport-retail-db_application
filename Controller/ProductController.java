@@ -14,6 +14,7 @@ public class ProductController {
 
     public ProductController(MainView view) {
         this.view = view;
+        view.setProductFilterListener(this::loadProducts);
         view.setProductEditListener(this::openEditDialog);
         view.setAddProductListener(e -> openAddDialog());
         loadProducts();
@@ -89,9 +90,8 @@ public class ProductController {
             int code = Integer.parseInt(String.valueOf(r[0]));
             boolean discontinued = "Discontinued".equals(String.valueOf(r[5]));
 
-            Product p = new Product(code, name, dialog.getCategory(),
-                                    dialog.getDescriptionText(), price, discontinued);
-            sql.update(p);   // you need to add update(Product) to ProductSQL
+            Product p = new Product(code, name, dialog.getCategory(), dialog.getDescriptionText(), price, discontinued);
+            sql.update(p);  
             loadProducts();
             dialog.dispose();
         });
@@ -102,7 +102,13 @@ public class ProductController {
 
     private void loadProducts() {
         List<Object[]> rows = new ArrayList<>();
-        for (Product product : sql.getAllProducts()) {
+        List<Product> products = sql.getByFilter(
+
+        view.getProductSearchText(),
+        view.getProductCategoryFilter(),
+        view.getProductStatusFilter());
+
+        for (Product product : products) {
             rows.add(new Object[]{
                 product.getProductCode(),
                 product.getName(),

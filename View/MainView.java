@@ -52,6 +52,25 @@ public class MainView extends javax.swing.JFrame {
 
         return r;
     }
+
+    // to pass to controller
+    public String getProductSearchText()     { 
+        return txt_productSearch.getText().trim(); 
+    }
+    public String getProductCategoryFilter() { 
+        return (String)cmb_productCategory.getSelectedItem(); 
+    }
+    public String getProductStatusFilter()   { 
+        return (String)cmb_productStatus.getSelectedItem(); 
+    }
+
+    // Click handler for the filters
+    public void setProductFilterListener(Runnable listener) {
+        txt_productSearch.addActionListener(e -> listener.run());
+        cmb_productCategory.addActionListener(e -> listener.run());
+        cmb_productStatus.addActionListener(e -> listener.run());
+    }
+
     // Click Handler for the Button
     public void setAddProductListener(java.awt.event.ActionListener listener) {
         btn_addProduct.addActionListener(listener);

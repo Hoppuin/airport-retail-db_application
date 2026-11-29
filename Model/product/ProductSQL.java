@@ -35,7 +35,6 @@ public class ProductSQL {
     }
 
     public void update(Product product) {
-        List<Product> list = new ArrayList<>();
         StringBuilder query = new StringBuilder();
         query.append("UPDATE product SET product_name = ?, product_category = ?, description = ?, unit_price = ?, discontinued = ? ");
         query.append("WHERE product_code = ? ");
@@ -60,7 +59,7 @@ public class ProductSQL {
             e.printStackTrace();
         }
     }
-    
+
     public List<Product> getAllProducts() {
         List<Product> list = new ArrayList<>();
         StringBuilder query = new StringBuilder();
@@ -95,13 +94,16 @@ public class ProductSQL {
         return list;
     }
 
-    public List<Product> getByCategory(String category) {
+    public List<Product> getByFilter(String text, String category, String status) {
         List<Product> list = new ArrayList<>();
         StringBuilder query = new StringBuilder();
 
         query.append("SELECT * ");
         query.append("FROM product ");
-        query.append("WHERE product_category = ? ");
+        query.append("WHERE (product_name LIKE ? OR product_code LIKE ?) ");
+        query.append("AND (? = 'All' OR product_category = ?) ");
+        query.append("AND (? = 'All' OR discontinued = ?) ");
+        query.append("ORDER BY product_code ");
 
         Connection c = Database.getConnection();
         if (c == null) {
@@ -111,43 +113,16 @@ public class ProductSQL {
 
         try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
 
-            pstmt.setString(1, category);
-            ResultSet rs = pstmt.executeQuery();
+            String like = "%" + text + "%";
+            boolean discontinued = status.equals("Discontinued");
 
-            while (rs.next()) {
-                list.add(new Product(
-                    rs.getInt("product_code"), 
-                    rs.getString("product_name"), 
-                    rs.getString("product_category"), 
-                    rs.getString("description"), 
-                    rs.getDouble("unit_price"), 
-                    rs.getBoolean("discontinued")));
-            }
+            pstmt.setString(1, like);
+            pstmt.setString(2, like);
+            pstmt.setString(3, category);
+            pstmt.setString(4, category);
+            pstmt.setString(5, status);
+            pstmt.setBoolean(6, discontinued);
 
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
-
-        return list;
-    }
-
-    public List<Product> getByDiscontinued(boolean discontinued) {
-        List<Product> list = new ArrayList<>();
-        StringBuilder query = new StringBuilder();
-
-        query.append("SELECT * ");
-        query.append("FROM product ");
-        query.append("WHERE discontinued = ? ");
-
-        Connection c = Database.getConnection();
-        if (c == null) {
-            System.out.println("No database connection.");
-            return list;
-        }
-
-        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
-
-            pstmt.setBoolean(1, discontinued);
             ResultSet rs = pstmt.executeQuery();
 
             while (rs.next()) {
