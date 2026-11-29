@@ -7,19 +7,13 @@ import java.sql.SQLException;
 */
 package Application;
 
-// Import Models Here
+// Import Model
 import Model.Database;
-import Model.product.Product;
-import Model.product.ProductSQL;
 
-// Import Views Here
+// Import View
 import View.MainView;
-import View.AddInventoryDialog;
-import View.AddProductDialog;
-import View.AddShelfDialog;
-import View.AddSupplierDialog;
 
-// Import Controllers Here
+// Import Controllers
 import Controller.MainController;
 
 public class Main {
