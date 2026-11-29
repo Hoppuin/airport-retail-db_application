@@ -113,7 +113,8 @@ public class AddProductDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. 1001");
+        txt_productCode.putClientProperty("JTextField.placeholderText", "auto-incremented");
+        txt_productCode.setEditable(false);
         txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_productCode.addActionListener(this::txt_productCodeActionPerformed);
 
