@@ -1,4 +1,4 @@
-//package Model.shelf;
+package Model.shelf;
 
 public enum ShelfStatus {
     AVAILABLE,
