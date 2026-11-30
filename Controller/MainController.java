@@ -7,6 +7,8 @@ public class MainController {
         new ProductController(view);
         new ShelfController(view);
         // new InventoryController(view);
+        // new ShelfController(view);
+        new InventoryController(view);
         // new SupplierController(view);
     }
 }
