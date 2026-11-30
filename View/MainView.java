@@ -92,6 +92,62 @@ public class MainView extends javax.swing.JFrame {
 
     
     // -------------------------------------------------- INVENTORY --------------------------------------------------
+
+    // Fills the inventory table
+    public void setInventoryRowData(java.util.List<Object[]> rowData) {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_inventory.getModel();
+        model.setRowCount(0);
+        for (Object[] row : rowData) model.addRow(row);
+    }
+
+    // Returns all values of one inventory table row
+    public Object[] getInventoryRow(int row) {
+        javax.swing.table.TableModel model = tbl_inventory.getModel();
+        Object[] rowData = new Object[model.getColumnCount()];
+
+        for (int i = 0; i < rowData.length; i++) {
+            rowData[i] = model.getValueAt(row, i);
+        }
+
+        return rowData;
+    }
+
+    // Getters for the filters (to be used by the controller)
+    public String getInventorySearchText() {
+        return txt_inventorySearch.getText().trim();
+    }
+
+    public String getInventoryLocationFilter() {
+        return (String) cmb_inventoryLocation.getSelectedItem();
+    }
+
+    public String getInventoryRestockMonthFilter() {
+        return (String) cmb_inventoryRestockMonth.getSelectedItem();
+    }
+
+    // Click handler for the search box and filter dropdowns
+    public void setFilterInventoryListener(Runnable listener) {
+        txt_inventorySearch.addActionListener(e -> listener.run());
+        cmb_inventoryLocation.addActionListener(e -> listener.run());
+        cmb_inventoryRestockMonth.addActionListener(e -> listener.run());
+    }
+
+    // Click handler for the add button
+    public void setAddInventoryListener(java.awt.event.ActionListener listener) {
+        btn_addInventory.addActionListener(listener);
+    }
+
+    // Click handler for the edit (pencil) button column
+    public void setEditInventoryListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_inventory, 8, "/images/pencil.png", listener);
+    }
+
+    // Click handler for the delete (trash) button column
+    public void setDeleteInventoryListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_inventory, 9, "/images/trash.png", listener);
+    }
+
+
     // -------------------------------------------------- SHELF --------------------------------------------------
     // -------------------------------------------------- SUPPLIER --------------------------------------------------
 

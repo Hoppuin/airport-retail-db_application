@@ -20,6 +20,8 @@ public class AddInventoryDialog extends javax.swing.JDialog {
     public AddInventoryDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        txt_inventoryId.setEditable(false);
+        txt_inventoryId.putClientProperty("JTextField.placeholderText", "auto-incremented");
     }
 
     /**
@@ -255,6 +257,61 @@ public class AddInventoryDialog extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>                        
+
+    
+    // Getters so that InventoryController can read AddInventoryDialog inputs
+    public String getInventoryId() {
+        return txt_inventoryId.getText().trim();
+    }
+
+    public String getProductCodeString() {
+        return txt_productCode.getText().trim();
+    }
+
+    public String getSupplierIdString() {
+        return txt_supplierId.getText().trim();
+    }
+
+    public String getQuantityString() {
+        return txt_quantity.getText().trim();
+    }
+
+    public String getInventoryLocation() {
+        return (String) cmb_inventoryLocation.getSelectedItem();
+    }
+
+    public String getExpirationDateString() {
+        return txt_expirationDate.getText().trim();
+    }
+
+    public String getRestockDateString() {
+        return txt_restockDate.getText().trim();
+    }
+
+    public javax.swing.JButton getAddButton() {
+        return btn_add;
+    }
+
+    public javax.swing.JButton getCancelButton() {
+        return btn_cancel;
+    }
+
+    public void setEditMode(String inventoryId, String productCode, String supplierId,
+                            String quantity, String inventoryLocation,
+                            String expirationDate, String restockDate) {
+        lbl_title.setText("Edit Inventory");
+        lbl_subtitle.setText("Update the inventory details below");
+        btn_add.setText("Confirm");
+
+        txt_inventoryId.setText(inventoryId);
+        txt_inventoryId.setEditable(false);
+        txt_productCode.setText(productCode);
+        txt_supplierId.setText(supplierId);
+        txt_quantity.setText(quantity);
+        cmb_inventoryLocation.setSelectedItem(inventoryLocation);
+        txt_expirationDate.setText(expirationDate);
+        txt_restockDate.setText(restockDate);
+    }
 
     private void btn_cancelActionPerformed(java.awt.event.ActionEvent evt) {                                           
         // TODO add your handling code here:
