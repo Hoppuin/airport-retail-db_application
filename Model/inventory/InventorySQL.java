@@ -10,8 +10,8 @@ public class InventorySQL {
 
     public boolean add(Inventory inventory) {
         StringBuilder query = new StringBuilder();
-        query.append("INSERT INTO inventory (product_code, supplier_id, quantity, inventory_location, expiration_date, restock_date) ");
-        query.append("VALUES (?, ?, ?, ?, ?, ?) ");
+        query.append("INSERT INTO inventory (product_code, supplier_id, shelf_id, quantity, inventory_location, expiration_date, restock_date) ");
+        query.append("VALUES (?, ?, ?, ?, ?, ?, ?) ");
 
         Connection c = Database.getConnection();
         if (c == null) {
@@ -23,16 +23,17 @@ public class InventorySQL {
 
             pstmt.setInt(1, inventory.getProductCode());
             pstmt.setInt(2, inventory.getSupplierId());
-            pstmt.setInt(3, inventory.getQuantity());
-            pstmt.setString(4, inventory.getInventoryLocation());
+            pstmt.setInt(3, inventory.getShelfId());
+            pstmt.setInt(4, inventory.getQuantity());
+            pstmt.setString(5, inventory.getInventoryLocation());
 
             if (inventory.getExpirationDate() != null) {
-                pstmt.setDate(5, Date.valueOf(inventory.getExpirationDate()));
+                pstmt.setDate(6, Date.valueOf(inventory.getExpirationDate()));
             } else {
-                pstmt.setNull(5, Types.DATE);
+                pstmt.setNull(6, Types.DATE);
             }
 
-            pstmt.setDate(6, Date.valueOf(inventory.getRestockDate()));
+            pstmt.setDate(7, Date.valueOf(inventory.getRestockDate()));
             pstmt.executeUpdate();
 
             System.out.println("Inventory added!");
@@ -69,7 +70,7 @@ public class InventorySQL {
 
     public boolean update(Inventory inventory) {
         StringBuilder query = new StringBuilder();
-        query.append("UPDATE inventory SET product_code = ?, supplier_id = ?, quantity = ?, ");
+        query.append("UPDATE inventory SET product_code = ?, supplier_id = ?, shelf_id = ?, quantity = ?, ");
         query.append("inventory_location = ?, expiration_date = ?, restock_date = ? ");
         query.append("WHERE inventory_id = ? ");
 
@@ -83,17 +84,18 @@ public class InventorySQL {
 
             pstmt.setInt(1, inventory.getProductCode());
             pstmt.setInt(2, inventory.getSupplierId());
-            pstmt.setInt(3, inventory.getQuantity());
-            pstmt.setString(4, inventory.getInventoryLocation());
+            pstmt.setInt(3, inventory.getShelfId());
+            pstmt.setInt(4, inventory.getQuantity());
+            pstmt.setString(5, inventory.getInventoryLocation());
 
             if (inventory.getExpirationDate() != null) {
-                pstmt.setDate(5, Date.valueOf(inventory.getExpirationDate()));
+                pstmt.setDate(6, Date.valueOf(inventory.getExpirationDate()));
             } else {
-                pstmt.setNull(5, Types.DATE);
+                pstmt.setNull(6, Types.DATE);
             }
 
-            pstmt.setDate(6, Date.valueOf(inventory.getRestockDate()));
-            pstmt.setInt(7, inventory.getInventoryId());
+            pstmt.setDate(7, Date.valueOf(inventory.getRestockDate()));
+            pstmt.setInt(8, inventory.getInventoryId());
             pstmt.executeUpdate();
 
             return true;
@@ -132,10 +134,11 @@ public class InventorySQL {
             pstmt.setString(2, like);
             pstmt.setString(3, like);
             pstmt.setString(4, like);
-            pstmt.setString(5, inventoryLocation);
+            pstmt.setString(5, like);
             pstmt.setString(6, inventoryLocation);
-            pstmt.setString(7, restockMonth);
-            pstmt.setInt(8, monthNum);
+            pstmt.setString(7, inventoryLocation);
+            pstmt.setString(8, restockMonth);
+            pstmt.setInt(9, monthNum);
 
             ResultSet rs = pstmt.executeQuery();
 
@@ -150,6 +153,7 @@ public class InventorySQL {
                     rs.getInt("inventory_id"),
                     rs.getInt("product_code"),
                     rs.getInt("supplier_id"),
+                    rs.getInt("shelf_id"),
                     rs.getInt("quantity"),
                     rs.getString("inventory_location"),
                     expirationDate,

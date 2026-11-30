@@ -865,7 +865,7 @@ public class MainView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Inventory ID", "Product Code", "Supplier ID", "Quantity", "Inventory", "Location", "Expiration Date", "Restock Date", "", ""
+                "Inventory ID", "Product Code", "Supplier ID", "Shelf ID", "Quantity", "Location", "Expiration Date", "Restock Date", "", ""
             }
         ));
         tbl_inventory.getTableHeader().setReorderingAllowed(false);

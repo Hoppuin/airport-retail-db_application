@@ -6,16 +6,18 @@ public class Inventory {
     private int inventoryId;
     private int productCode;
     private int supplierId;
+    private int shelfId;
     private int quantity;
     private String inventoryLocation;
     private LocalDate expirationDate;
     private LocalDate restockDate;
 
-    public Inventory(int inventoryId, int productCode, int supplierId, int quantity,
+    public Inventory(int inventoryId, int productCode, int supplierId, int shelfId, int quantity,
                      String inventoryLocation, LocalDate expirationDate, LocalDate restockDate) {
         this.inventoryId = inventoryId;
         this.productCode = productCode;
         this.supplierId = supplierId;
+        this.shelfId = shelfId;
         this.quantity = quantity;
         this.inventoryLocation = inventoryLocation;
         this.expirationDate = expirationDate;
@@ -32,6 +34,10 @@ public class Inventory {
 
     public int getSupplierId() {
         return supplierId;
+    }
+
+    public int getShelfId() {
+        return shelfId;
     }
 
     public int getQuantity() {

@@ -79,7 +79,8 @@ public class InventoryController {
             String.valueOf(rowData[0]), // Inventory ID
             String.valueOf(rowData[1]), // Product Code
             String.valueOf(rowData[2]), // Supplier ID
-            String.valueOf(rowData[3]), // Quantity
+            String.valueOf(rowData[3]), // Shelf ID
+            String.valueOf(rowData[4]), // Quantity
             String.valueOf(rowData[5]), // Location (column 5 in tbl_inventory)
             expText,                    // Expiration Date (column 6)
             String.valueOf(rowData[7])  // Restock Date (column 7)
@@ -120,9 +121,9 @@ public class InventoryController {
                 inv.getInventoryId(),                                                       // col 0: Inventory ID
                 inv.getProductCode(),                                                       // col 1: Product Code
                 inv.getSupplierId(),                                                        // col 2: Supplier ID
-                inv.getQuantity(),                                                          // col 3: Quantity
-                "",                                                                         // col 4: "Inventory" (extra header in NetBeans)
-                inv.getInventoryLocation(),                                                 // col 5: "Location"
+                inv.getShelfId(),                                                           // col 3: Shelf ID
+                inv.getQuantity(),                                                          // col 4: Quantity
+                inv.getInventoryLocation(),                                                 // col 5: Location
                 inv.getExpirationDate() != null ? inv.getExpirationDate().toString() : "N/A", // col 6: Expiration Date
                 inv.getRestockDate() != null ? inv.getRestockDate().toString() : "",        // col 7: Restock Date
                 null,                                                                       // col 8: Edit button
@@ -153,6 +154,17 @@ public class InventoryController {
             }
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(dialog, "Enter a valid Supplier ID (e.g. 1).");
+            return null;
+        }
+
+        int shelfId;
+        try {
+            shelfId = Integer.parseInt(dialog.getShelfIdString());
+            if (shelfId <= 0) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(dialog, "Enter a valid Shelf ID (e.g. 1).");
             return null;
         }
 
@@ -191,6 +203,7 @@ public class InventoryController {
             inventoryId,
             productCode,
             supplierId,
+            shelfId,
             quantity,
             dialog.getInventoryLocation(),
             expirationDate,
