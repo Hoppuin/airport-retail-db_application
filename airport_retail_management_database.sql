@@ -84,6 +84,7 @@ CREATE TABLE IF NOT EXISTS `airport_retail_management_database`.`inventory` (
   `product_code` INT NOT NULL,
   `supplier_id` INT NOT NULL,
   `shelf_id` INT NOT NULL,
+  `inventory_location` VARCHAR(100) NOT NULL,
   `quantity` INT UNSIGNED NOT NULL,
   `expiration_date` DATE NULL,
   `restock_date` DATE NOT NULL,
