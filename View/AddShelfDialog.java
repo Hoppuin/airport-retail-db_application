@@ -12,15 +12,46 @@ package View;
 
 public class AddShelfDialog extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddProductDialog.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddShelfDialog.class.getName());
 
     /**
-     * Creates new form AddProductDialog
+     * Creates new form AddShelfDialog
      */
     public AddShelfDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
     }
+
+    // Getters so that ShelfController can read AddShelfDialog inputs
+    public String getShelfId() { 
+        return txt_shelfId.getText().trim(); 
+    }
+
+    public String getShelfLocation() { 
+        return (String) cmb_location.getSelectedItem(); 
+    }
+
+    public String getProductCodeString() { 
+        return txt_productCode.getText().trim(); 
+    }
+
+    public String getQuantityString() { 
+        return txt_quantity.getText().trim(); 
+    }
+
+    public String getCapacityString() { 
+        return txt_capacity.getText().trim(); 
+    }
+
+    public String getLastRestockedString() { 
+        return txt_lastRestocked.getText().trim(); 
+    }
+
+    public javax.swing.JButton getAddButton() { 
+        return btn_add; 
+    }
+    
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -100,7 +131,8 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_shelfId.setText("Shelf ID:");
 
-        txt_shelfId.putClientProperty("JTextField.placeholderText", "e.g. S-001");
+        txt_shelfId.putClientProperty("JTextField.placeholderText", "auto-incremented");
+        txt_shelfId.setEditable(false);
         txt_shelfId.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_shelfId.addActionListener(this::txt_shelfIdActionPerformed);
 
@@ -111,12 +143,13 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. P-1001");
+        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. 1001");
         txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_status.setText("Status:");
 
-        cmb_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Active", "Inactive" }));
+        cmb_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Auto-computed" }));
+        cmb_status.setEnabled(false);
         cmb_status.setPreferredSize(new java.awt.Dimension(70, 30));
 
         lbl_quantity.setText("Quantity:");
@@ -261,6 +294,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
     private void btn_cancelActionPerformed(java.awt.event.ActionEvent evt) {                                           
         // TODO add your handling code here:
+        dispose();
     }                                          
 
     private void txt_shelfIdActionPerformed(java.awt.event.ActionEvent evt) {                                            
@@ -326,5 +360,21 @@ public class AddShelfDialog extends javax.swing.JDialog {
     private javax.swing.JTextField txt_productCode;
     private javax.swing.JTextField txt_quantity;
     private javax.swing.JTextField txt_shelfId;
-    // End of variables declaration                   
+    // End of variables declaration           
+    
+
+
+    public void setEditMode(String shelfId, String location, String productCode, String quantity, String capacity, String lastRestocked) {
+        lbl_title.setText("Edit Shelf");
+        lbl_subtitle.setText("Update the shelf details below");
+        btn_add.setText("Confirm");
+
+        txt_shelfId.setText(shelfId);
+        txt_shelfId.setEditable(false);
+        cmb_location.setSelectedItem(location);
+        txt_productCode.setText(productCode);
+        txt_quantity.setText(quantity);
+        txt_capacity.setText(capacity);
+        txt_lastRestocked.setText(lastRestocked);
+    }
 }

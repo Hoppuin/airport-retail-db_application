@@ -56,7 +56,7 @@ public class MainView extends javax.swing.JFrame {
     }
 
     // Getters for the filters (to be used by the controller)
-    public String getProductSearchText()     { 
+    public String getProductSearchText() { 
         return txt_productSearch.getText().trim(); 
     }
 
@@ -64,7 +64,7 @@ public class MainView extends javax.swing.JFrame {
         return (String)cmb_productCategory.getSelectedItem(); 
     }
 
-    public String getProductStatusFilter()   { 
+    public String getProductStatusFilter() { 
         return (String)cmb_productStatus.getSelectedItem(); 
     }
 
@@ -92,7 +92,68 @@ public class MainView extends javax.swing.JFrame {
 
     
     // -------------------------------------------------- INVENTORY --------------------------------------------------
+
+
+
     // -------------------------------------------------- SHELF --------------------------------------------------
+    // Fills the shelf table
+    public void setShelfRowData(java.util.List<Object[]> rowData) {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_shelf.getModel();
+        model.setRowCount(0);
+        for (Object[] row : rowData) model.addRow(row);
+    }
+
+    // Returns all values of one shelf table row
+    public Object[] getShelfRow(int row) {
+        javax.swing.table.TableModel model = tbl_shelf.getModel();
+        Object[] rowData = new Object[model.getColumnCount()];
+
+        for (int i = 0; i < rowData.length; i++) {
+            rowData[i] = model.getValueAt(row, i);
+        }
+
+        return rowData;
+    }
+
+    // Getters for the filters (to be used by the controller)
+    public String getShelfSearchText() { 
+        return txt_shelfSearch.getText().trim(); 
+    }
+
+    public String getShelfLocationFilter() { 
+        return (String)cmb_shelfLocation.getSelectedItem(); 
+    }
+
+    public String getShelfStatusFilter() { 
+        return (String)cmb_shelfStatus.getSelectedItem(); 
+    }
+
+    // Click handler for the search box and filter dropdowns
+    public void setFilterShelfListener(Runnable listener) {
+        txt_shelfSearch.addActionListener(e -> listener.run());
+        cmb_shelfLocation.addActionListener(e -> listener.run());
+        cmb_shelfStatus.addActionListener(e -> listener.run());
+    }
+
+    // Click Handler for the add button
+    public void setAddShelfListener(java.awt.event.ActionListener listener) {
+        btn_addShelf.addActionListener(listener);
+    }
+
+    // Click handler for the edit (pencil) button column
+    public void setEditShelfListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_shelf, 7, "/images/pencil.png", listener);
+    }
+    // Click handler for the delete (trash) button column
+    public void setDeleteShelfListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_shelf, 8, "/images/trash.png", listener);
+    }
+    // Click handler for the Generate Report button
+    public void setGenerateShelfReportListener(java.awt.event.ActionListener listener) {
+        btn_generateShelfReport.addActionListener(listener);
+    }
+
+
     // -------------------------------------------------- SUPPLIER --------------------------------------------------
 
 
@@ -470,7 +531,7 @@ public class MainView extends javax.swing.JFrame {
         lbl_shelfSearch.setText("Search");
         lbl_shelfSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_shelfSearch.putClientProperty("JTextField.placeholderText", "name...");
+        txt_shelfSearch.putClientProperty("JTextField.placeholderText", "shelf ID or product code...");
         txt_shelfSearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_shelfSearch.addActionListener(this::txt_shelfSearchActionPerformed);
 
@@ -486,13 +547,13 @@ public class MainView extends javax.swing.JFrame {
 
         lbl_shelfStatus.setText("Status:");
 
-        cmb_shelfStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Inactive" }));
+        cmb_shelfStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Stocked", "Low", "Empty" }));
         cmb_shelfStatus.setPreferredSize(new java.awt.Dimension(105, 20));
         cmb_shelfStatus.addActionListener(this::cmb_shelfStatusActionPerformed);
 
         btn_addShelf.setBackground(new java.awt.Color(3, 148, 130));
         btn_addShelf.setForeground(new java.awt.Color(255, 255, 255));
-        btn_addShelf.setText("+ Add Product");
+        btn_addShelf.setText("+ Add Shelf");
         btn_addShelf.setPreferredSize(new java.awt.Dimension(110, 25));
 
         javax.swing.GroupLayout pnl_shelfFiltersLayout = new javax.swing.GroupLayout(pnl_shelfFilters);
