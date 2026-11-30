@@ -249,6 +249,42 @@ public class AddSupplierDialog extends javax.swing.JDialog {
         // TODO add your handling code here:
     }                                              
 
+    public String getSupplierName()    
+    { 
+        return txt_name.getText().trim(); 
+    }
+    public String getContactNumber()   
+    { 
+        return txt_contactNumber.getText().trim(); 
+    }
+    public String getEmail()           
+    { 
+        return txt_email.getText().trim(); 
+    }
+    public String getAddress()         
+    { 
+        return txt_address.getText().trim(); 
+    }
+    public String getSupplierStatus()  
+    { 
+        return cmb_status.getSelectedItem().toString(); 
+    }
+    public javax.swing.JButton getAddButton() 
+    { 
+        return btn_add; 
+    }
+
+    public void setEditMode(String id, String name, String contact, String email, String address, String status) {
+    lbl_title.setText("Edit Supplier");
+    btn_add.setText("Save");
+    txt_supplierId.setText(id);
+    txt_supplierId.setEnabled(false);
+    txt_name.setText(name);
+    txt_contactNumber.setText(contact);
+    txt_email.setText(email);
+    txt_address.setText(address);
+    cmb_status.setSelectedItem(status);
+}
     /**
      * @param args the command line arguments
      */
