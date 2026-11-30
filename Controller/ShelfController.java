@@ -4,7 +4,7 @@ import Model.shelf.Shelf;
 import Model.shelf.ShelfSQL;
 import Model.shelf.ShelfStatus;
 import Model.shelf.ShelfReport;
-import View.ShelfReportDialog;
+import View.ReportDialogShelf;
 import View.AddShelfDialog;
 import View.MainView;
 import java.sql.Date;
@@ -247,7 +247,7 @@ public class ShelfController {
 
     // Shelf Report
     private void openReportDialog() {
-        ShelfReportDialog dialog = new ShelfReportDialog(view, true);
+        ReportDialogShelf dialog = new ReportDialogShelf(view, true);
         dialog.getGenerateButton().addActionListener(e -> loadReport(dialog));
 
         loadReport(dialog);
@@ -255,7 +255,7 @@ public class ShelfController {
         dialog.setVisible(true);
     }
 
-    private void loadReport(ShelfReportDialog dialog) {
+    private void loadReport(ReportDialogShelf dialog) {
         int year;
         try {
             year = Integer.parseInt(dialog.getYearString());

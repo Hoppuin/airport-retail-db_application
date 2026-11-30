@@ -10,27 +10,16 @@
 
 package View;
 
-public class ShelfReportDialog extends javax.swing.JDialog {
+public class ReportDialogDiscontinuedProduct extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ShelfReportDialog.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ReportDialogDiscontinuedProduct.class.getName());
 
     /**
-     * Creates new form ShelfReportDialog
+     * Creates new form DiscontinuedProductReportDialog
      */
-    public ShelfReportDialog(java.awt.Frame parent, boolean modal) {
+    public ReportDialogDiscontinuedProduct(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-    }
-    
-    // Getters so that ShelfController can read ShelfReportDialog inputs
-    public int getMonth() { 
-        return cmb_month.getSelectedIndex() + 1; 
-    }
-    public String getYearString() { 
-        return txt_year.getText().trim(); 
-    }
-    public javax.swing.JButton getGenerateButton() { 
-        return btn_generate; 
     }
 
     /**
@@ -61,7 +50,7 @@ public class ShelfReportDialog extends javax.swing.JDialog {
         btn_close = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Shelf Stocking Report");
+        setTitle("Discontinued Product Report");
 
         pnl_root.setBackground(new java.awt.Color(245, 247, 251));
 
@@ -70,7 +59,7 @@ public class ShelfReportDialog extends javax.swing.JDialog {
 
         lbl_title.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lbl_title.setForeground(new java.awt.Color(255, 255, 255));
-        lbl_title.setText("Shelf Stocking Report");
+        lbl_title.setText("Discontinued Product Report");
 
         lbl_summary.setForeground(new java.awt.Color(255, 255, 255));
         lbl_summary.setText(" ");
@@ -156,23 +145,11 @@ public class ShelfReportDialog extends javax.swing.JDialog {
 
             },
             new String [] {
-                "Location", "Product", "Category", "Capacity", "Quantity", "% Filled", "Restock?", "Qty Needed"
+                "Product Code", "Product Name", "Qty Remaining", "Inventory Location"
             }
         ));
         tbl_report.getTableHeader().setReorderingAllowed(false);
         tbl_report.setDefaultEditor(Object.class, null);
-        tbl_report.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
-            @Override
-            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable t, Object value,
-                    boolean sel, boolean focus, int row, int column) {
-                super.getTableCellRendererComponent(t, value, sel, focus, row, column);
-                boolean flagged = "Needs Restock".equals(String.valueOf(t.getValueAt(row, 6)));
-                if (!sel) {
-                    setBackground(flagged ? new java.awt.Color(255, 228, 228) : java.awt.Color.WHITE);
-                }
-                return this;
-            }
-        });
         scr_report.setViewportView(tbl_report);
 
         btn_close.setText("Close");
@@ -249,7 +226,7 @@ public class ShelfReportDialog extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                ShelfReportDialog dialog = new ShelfReportDialog(new javax.swing.JFrame(), true);
+                ReportDialogDiscontinuedProduct dialog = new ReportDialogDiscontinuedProduct(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -275,21 +252,12 @@ public class ShelfReportDialog extends javax.swing.JDialog {
     private javax.swing.JScrollPane scr_report;
     private javax.swing.JTable tbl_report;
     private javax.swing.JTextField txt_year;
-    // End of variables declaration     
+    // End of variables declaration 
+    
+    
 
-
-
-    // Fills the report table
-    public void setReportRowData(java.util.List<Object[]> rowData) {
-        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_report.getModel();
-        model.setRowCount(0);
-        for (Object[] row : rowData) model.addRow(row);
-    }
-
-    // Changes the header title and summary line
     public void setReportTitle(String title, String summary) {
         lbl_title.setText(title);
         lbl_summary.setText(summary);
     }
-    
 }
