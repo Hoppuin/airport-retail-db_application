@@ -1,5 +1,7 @@
 package Model.supplier;
 
+import java.util.ArrayList;
+import java.util.List;
 import Model.Database;
 import java.sql.*;
 
