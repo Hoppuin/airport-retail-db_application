@@ -12,8 +12,6 @@ import Model.Database;
 
 // Import View
 import View.MainView;
-import View.ReportDialogInventoryStatus;
-import View.ReportDialogProductExpiration;
 
 // Import Controllers
 import Controller.MainController;
@@ -27,8 +25,6 @@ public class Main {
         MainView view = new MainView();
         new MainController(view);
         view.setVisible(true);
-        new ReportDialogInventoryStatus(null, true).setVisible(true);
-        new ReportDialogProductExpiration(null, true).setVisible(true);
 
         /* try dialog windows eto yung for the adding of data
 
