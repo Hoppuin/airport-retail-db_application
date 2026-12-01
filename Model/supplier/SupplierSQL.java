@@ -116,7 +116,7 @@ public class SupplierSQL
         StringBuilder query = new StringBuilder();
 
         query.append("SELECT * ");
-        query.append("FROM supplier_record ");
+        query.append("FROM supplier ");
         query.append("WHERE (supplier_name LIKE ? OR supplier_id LIKE ?) ");
         query.append("AND (? = 'All' OR address LIKE ?) ");
         query.append("AND (? = 'All' OR status = ?) ");
