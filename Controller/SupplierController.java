@@ -178,6 +178,7 @@ public class SupplierController
     {
         if (text == null || text.isEmpty() || text.equalsIgnoreCase("All"))
             return null;
+        SupplierStatus.valueOf(rs.getString("status"));
     }
 
     // ACTIVE -> "Active"
