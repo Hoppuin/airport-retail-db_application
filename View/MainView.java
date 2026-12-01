@@ -1046,7 +1046,7 @@ public void setDeleteSupplierListener(IntConsumer listener) {
 
         lbl_supplierStatus.setText("Status:");
 
-        cmb_supplierStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Inactive", "Blacklisted" }));
+        cmb_supplierStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Active", "Inactive"}));
         cmb_supplierStatus.setPreferredSize(new java.awt.Dimension(105, 20));
         cmb_supplierStatus.addActionListener(this::cmb_supplierStatusActionPerformed);
 
