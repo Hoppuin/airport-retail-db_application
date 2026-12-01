@@ -32,7 +32,6 @@ public class ShelfSQL {
             pstmt.setDate(7, shelf.getLastRestockedDate());
             pstmt.executeUpdate();
 
-            System.out.println("Shelf added!");
             return true;
 
         } catch (SQLIntegrityConstraintViolationException e) {     // product code does not exist

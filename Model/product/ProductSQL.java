@@ -27,7 +27,6 @@ public class ProductSQL {
             pstmt.setDouble(4, product.getUnitPrice());
             pstmt.executeUpdate();
 
-            System.out.println("Product added!");
             return true;
             
         } catch (SQLIntegrityConstraintViolationException e) {

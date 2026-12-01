@@ -35,7 +35,6 @@ public class SupplierSQL
 
             pstmt.executeUpdate();
 
-            System.out.println("Supplier added!");
             return true;
 
         } catch (SQLIntegrityConstraintViolationException e) {

@@ -36,7 +36,6 @@ public class InventorySQL {
             pstmt.setDate(7, Date.valueOf(inventory.getRestockDate()));
             pstmt.executeUpdate();
 
-            System.out.println("Inventory added!");
             return true;
 
         } catch (SQLIntegrityConstraintViolationException e) {
