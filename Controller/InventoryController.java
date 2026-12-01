@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import View.ReportDialogDiscontinuedProduct;
-import View.ReportDialogExpiringProduct;
+import View.ReportDialogProductExpiration;
 
 public class InventoryController {
     private final MainView view;
@@ -255,7 +255,7 @@ public class InventoryController {
     // product expiration report
     private void openExpirationReportDialog() 
     {
-        ReportDialogExpiringProduct dialog = new ReportDialogExpiringProduct(view, true);
+        ReportDialogExpiringProduct dialog = new ReportDialogProductExpiration(view, true);
 
         Runnable generateAction = () -> {
             int year;
