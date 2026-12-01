@@ -870,7 +870,7 @@ public void setDeleteSupplierListener(IntConsumer listener) {
 
         btn_addInventory.setBackground(new java.awt.Color(3, 148, 130));
         btn_addInventory.setForeground(new java.awt.Color(255, 255, 255));
-        btn_addInventory.setText("+ Add Product");
+        btn_addInventory.setText("+ Add Inv");
         btn_addInventory.setPreferredSize(new java.awt.Dimension(110, 25));
 
         javax.swing.GroupLayout pnl_inventoryFiltersLayout = new javax.swing.GroupLayout(pnl_inventoryFilters);
@@ -1052,7 +1052,7 @@ public void setDeleteSupplierListener(IntConsumer listener) {
 
         btn_addSupplier.setBackground(new java.awt.Color(3, 148, 130));
         btn_addSupplier.setForeground(new java.awt.Color(255, 255, 255));
-        btn_addSupplier.setText("+ Add Product");
+        btn_addSupplier.setText("+ Add Supplier");
         btn_addSupplier.setPreferredSize(new java.awt.Dimension(110, 25));
 
         javax.swing.GroupLayout pnl_supplierFiltersLayout = new javax.swing.GroupLayout(pnl_supplierFilters);
