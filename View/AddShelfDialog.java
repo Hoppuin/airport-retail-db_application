@@ -159,7 +159,6 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_capacity.setText("Capacity:");
 
-        txt_capacity.setForeground(new java.awt.Color(204, 204, 204));
         txt_capacity.putClientProperty("JTextField.placeholderText", "0");
         txt_capacity.setPreferredSize(new java.awt.Dimension(70, 25));
 
