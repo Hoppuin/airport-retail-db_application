@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import View.ReportDialogDiscontinuedProduct;
 import View.ReportDialogProductExpiration;
+import View.ReportDialogInventoryStatus;
 
 public class InventoryController {
     private final MainView view;
@@ -24,6 +25,7 @@ public class InventoryController {
         view.setFilterInventoryListener(this::loadInventory);
         view.setGenerateDiscontinuedReportListener(e -> openDiscontinuedReportDialog());
         view.setGenerateProductExpirationReportListener(e -> openExpirationReportDialog());
+        view.setGenerateShelfReportListener(e -> openInventoryStatusReportDialog());
         loadInventory();
     }
 
@@ -255,7 +257,7 @@ public class InventoryController {
     // product expiration report
     private void openExpirationReportDialog() 
     {
-        ReportDialogExpiringProduct dialog = new ReportDialogProductExpiration(view, true);
+        ReportDialogProductExpiration dialog = new ReportDialogProductExpiration(view, true);
 
         Runnable generateAction = () -> {
             int year;
@@ -283,6 +285,40 @@ public class InventoryController {
 
         dialog.getGenerateButton().addActionListener(e -> generateAction.run());
         generateAction.run();
+
+        dialog.setLocationRelativeTo(view);
+        dialog.setVisible(true);
+    }
+
+    // Inventory Status Report
+    private void openInventoryStatusReportDialog() {
+        ReportDialogInventoryStatus dialog = new ReportDialogInventoryStatus(view, true);
+
+        Runnable generateAction = () -> {
+            int year;
+            try {
+                year = Integer.parseInt(dialog.getYearString());
+                if (year < 1900 || year > 2100) {
+                    throw new NumberFormatException();
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(dialog, "Enter a valid 4-digit year (e.g. 2026).");
+                return;
+            }
+
+            int month = dialog.getSelectedMonthNumber();
+            String monthName = dialog.getSelectedMonthName();
+
+            List<Object[]> rows = sql.getInventoryStatusReport(month, year);
+            dialog.setReportRowData(rows);
+            dialog.setReportTitle(
+                "Inventory Status Report",
+                "For " + monthName + " " + year + " (" + rows.size() + " record" + (rows.size() == 1 ? "" : "s") + " found)"
+            );
+        };
+
+        dialog.getGenerateButton().addActionListener(e -> generateAction.run());
+        generateAction.run(); // Populate immediately for the default month & year
 
         dialog.setLocationRelativeTo(view);
         dialog.setVisible(true);
