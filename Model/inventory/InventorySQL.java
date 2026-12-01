@@ -228,4 +228,56 @@ public class InventorySQL {
 
         return list;
     }
+
+    public List<Object[]> getInventoryStatusReport(int month, int year) {
+        List<Object[]> list = new ArrayList<>();
+        StringBuilder query = new StringBuilder();
+
+        query.append("SELECT p.product_code, p.product_name, p.product_category, ");
+        query.append("SUM(i.quantity) AS qty_in_stock, i.inventory_location, ");
+        query.append("(SUM(i.quantity) - (s.capacity - s.quantity_on_shelf)) AS remaining_stock, ");
+        query.append("MAX(i.restock_date) AS last_restocked ");
+        query.append("FROM inventory i ");
+        query.append("JOIN product p ON i.product_code = p.product_code ");
+        query.append("JOIN shelf s ON i.shelf_id = s.shelf_id ");
+        query.append("WHERE MONTH(i.restock_date) = ? ");
+        query.append("AND YEAR(i.restock_date) = ? ");
+        query.append("GROUP BY p.product_code, p.product_name, p.product_category, ");
+        query.append("i.inventory_location, s.shelf_id, s.capacity, s.quantity_on_shelf ");
+        query.append("ORDER BY p.product_code, i.inventory_location ");
+
+        Connection c = Database.getConnection();
+        if (c == null) {
+            System.out.println("No database connection.");
+            return list;
+        }
+
+        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
+
+            pstmt.setInt(1, month);
+            pstmt.setInt(2, year);
+
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                Date restockSql = rs.getDate("last_restocked");
+                String lastRestocked = (restockSql != null) ? restockSql.toLocalDate().toString() : "";
+
+                list.add(new Object[]{
+                    rs.getInt("product_code"),
+                    rs.getString("product_name"),
+                    rs.getString("product_category"),
+                    rs.getInt("qty_in_stock"),
+                    rs.getString("inventory_location"),
+                    rs.getInt("remaining_stock"),
+                    lastRestocked
+                });
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return list;
+    }
 }
