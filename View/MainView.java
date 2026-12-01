@@ -222,57 +222,57 @@ public class MainView extends javax.swing.JFrame {
 
     // -------------------------------------------------- SUPPLIER --------------------------------------------------
     public void setSupplierRowData(java.util.List<Object[]> rowData) {
-    javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_supplier.getModel();
-    model.setRowCount(0);
-    for (Object[] row : rowData) model.addRow(row);
-}
-
-// Returns all values of one supplier table row
-public Object[] getSupplierRow(int row) {
-    javax.swing.table.TableModel model = tbl_supplier.getModel();
-    Object[] rowData = new Object[model.getColumnCount()];
-
-    for (int i = 0; i < rowData.length; i++) {
-        rowData[i] = model.getValueAt(row, i);
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_supplier.getModel();
+        model.setRowCount(0);
+        for (Object[] row : rowData) model.addRow(row);
     }
 
-    return rowData;
-}
+    // Returns all values of one supplier table row
+    public Object[] getSupplierRow(int row) {
+        javax.swing.table.TableModel model = tbl_supplier.getModel();
+        Object[] rowData = new Object[model.getColumnCount()];
 
-// Getters for the filters (to be used by the controller)
-public String getSupplierSearchText() {
-    return txt_supplierSearch.getText().trim();
-}
+        for (int i = 0; i < rowData.length; i++) {
+            rowData[i] = model.getValueAt(row, i);
+        }
 
-public String getSupplierAddressFilter() {
-    return (String) cmb_supplierAddress.getSelectedItem();
-}
+        return rowData;
+    }
 
-public String getSupplierStatusFilter() {
-    return (String) cmb_supplierStatus.getSelectedItem();
-}
+    // Getters for the filters (to be used by the controller)
+    public String getSupplierSearchText() {
+        return txt_supplierSearch.getText().trim();
+    }
 
-// Click handler for the search box and filter dropdowns
-public void setFilterSupplierListener(Runnable listener) {
-    txt_supplierSearch.addActionListener(e -> listener.run());
-    cmb_supplierAddress.addActionListener(e -> listener.run());
-    cmb_supplierStatus.addActionListener(e -> listener.run());
-}
+    public String getSupplierAddressFilter() {
+        return (String) cmb_supplierAddress.getSelectedItem();
+    }
 
-// Click handler for the add button
-public void setAddSupplierListener(java.awt.event.ActionListener listener) {
-    btn_addSupplier.addActionListener(listener);
-}
+    public String getSupplierStatusFilter() {
+        return (String) cmb_supplierStatus.getSelectedItem();
+    }
 
-// Click handler for the edit (pencil) button column
-public void setEditSupplierListener(IntConsumer listener) {
-    EditButtonColumn.install(tbl_supplier, 6, "/images/pencil.png", listener);
-}
+    // Click handler for the search box and filter dropdowns
+    public void setFilterSupplierListener(Runnable listener) {
+        txt_supplierSearch.addActionListener(e -> listener.run());
+        cmb_supplierAddress.addActionListener(e -> listener.run());
+        cmb_supplierStatus.addActionListener(e -> listener.run());
+    }
 
-// Click handler for the delete (trash) button column
-public void setDeleteSupplierListener(IntConsumer listener) {
-    EditButtonColumn.install(tbl_supplier, 7, "/images/trash.png", listener);
-}
+    // Click handler for the add button
+    public void setAddSupplierListener(java.awt.event.ActionListener listener) {
+        btn_addSupplier.addActionListener(listener);
+    }
+
+    // Click handler for the edit (pencil) button column
+    public void setEditSupplierListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_supplier, 6, "/images/pencil.png", listener);
+    }
+
+    // Click handler for the delete (trash) button column
+    public void setDeleteSupplierListener(IntConsumer listener) {
+        EditButtonColumn.install(tbl_supplier, 7, "/images/trash.png", listener);
+    }
 
 
 
