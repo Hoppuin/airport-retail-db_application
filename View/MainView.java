@@ -147,6 +147,11 @@ public class MainView extends javax.swing.JFrame {
         EditButtonColumn.install(tbl_inventory, 9, "/images/trash.png", listener);
     }
 
+    // Click handler for the Generate Report button on the Inventory tab
+    public void setGenerateInventoryReportListener(java.awt.event.ActionListener listener) {
+        btn_generateInventoryReport.addActionListener(listener);
+    }
+
 
     // -------------------------------------------------- SHELF --------------------------------------------------
     // Fills the shelf table

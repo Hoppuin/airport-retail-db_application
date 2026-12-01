@@ -9,6 +9,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
+import View.ReportDialogDiscontinuedProduct;
 
 public class InventoryController {
     private final MainView view;
@@ -20,6 +21,7 @@ public class InventoryController {
         view.setDeleteInventoryListener(this::deleteInventory);
         view.setEditInventoryListener(this::openEditDialog);
         view.setFilterInventoryListener(this::loadInventory);
+        view.setGenerateInventoryReportListener(e -> openDiscontinuedReportDialog());
         loadInventory();
     }
 
@@ -209,5 +211,39 @@ public class InventoryController {
             expirationDate,
             restockDate
         );
+    }
+
+    // Discontinued Product Report
+    private void openDiscontinuedReportDialog() {
+        ReportDialogDiscontinuedProduct dialog = new ReportDialogDiscontinuedProduct(view, true);
+
+        Runnable generateAction = () -> {
+            int year;
+            try {
+                year = Integer.parseInt(dialog.getYearString());
+                if (year < 1900 || year > 2100) {
+                    throw new NumberFormatException();
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(dialog, "Enter a valid 4-digit year (e.g. 2026).");
+                return;
+            }
+
+            int month = dialog.getSelectedMonthNumber();
+            String monthName = dialog.getSelectedMonthName();
+
+            List<Object[]> rows = sql.getDiscontinuedProductReport(month, year);
+            dialog.setReportRowData(rows);
+            dialog.setReportTitle(
+                "Discontinued Product Report",
+                "For " + monthName + " " + year + " (" + rows.size() + " record" + (rows.size() == 1 ? "" : "s") + " found)"
+            );
+        };
+
+        dialog.getGenerateButton().addActionListener(e -> generateAction.run());
+        generateAction.run(); // Populate immediately for the default month & year
+
+        dialog.setLocationRelativeTo(view);
+        dialog.setVisible(true);
     }
 }

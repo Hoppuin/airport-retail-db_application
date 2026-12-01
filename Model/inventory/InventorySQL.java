@@ -114,7 +114,7 @@ public class InventorySQL {
 
         query.append("SELECT * ");
         query.append("FROM inventory ");
-        query.append("WHERE (inventory_id LIKE ? OR product_code LIKE ? OR supplier_id LIKE ? OR restock_date LIKE ?) ");
+        query.append("WHERE (inventory_id LIKE ? OR product_code LIKE ? OR supplier_id LIKE ? OR shelf_id LIKE ? OR restock_date LIKE ?) ");
         query.append("AND (? = 'All' OR inventory_location = ?) ");
         query.append("AND (? = 'All' OR MONTH(restock_date) = ?) ");
         query.append("ORDER BY inventory_id ");
@@ -185,5 +185,47 @@ public class InventorySQL {
             case "December":  return 12;
             default:          return 0;
         }
+    }
+
+    public List<Object[]> getDiscontinuedProductReport(int month, int year) {
+        List<Object[]> list = new ArrayList<>();
+        StringBuilder query = new StringBuilder();
+
+        query.append("SELECT p.product_code, p.product_name, SUM(i.quantity) AS qty_remaining, i.inventory_location ");
+        query.append("FROM product p ");
+        query.append("JOIN inventory i ON p.product_code = i.product_code ");
+        query.append("WHERE p.discontinued = 1 ");
+        query.append("AND MONTH(i.restock_date) = ? ");
+        query.append("AND YEAR(i.restock_date) = ? ");
+        query.append("GROUP BY p.product_code, p.product_name, i.inventory_location ");
+        query.append("ORDER BY p.product_code, i.inventory_location ");
+
+        Connection c = Database.getConnection();
+        if (c == null) {
+            System.out.println("No database connection.");
+            return list;
+        }
+
+        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
+
+            pstmt.setInt(1, month);
+            pstmt.setInt(2, year);
+
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                list.add(new Object[]{
+                    rs.getInt("product_code"),
+                    rs.getString("product_name"),
+                    rs.getInt("qty_remaining"),
+                    rs.getString("inventory_location")
+                });
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return list;
     }
 }
