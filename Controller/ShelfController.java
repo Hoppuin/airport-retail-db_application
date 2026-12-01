@@ -257,6 +257,8 @@ public class ShelfController {
 
     private void loadReport(ReportDialogShelf dialog) {
         int year;
+        int month = dialog.getMonth();
+
         try {
             year = Integer.parseInt(dialog.getYearString());
             if (year < 2000 || year > 2100)
@@ -269,7 +271,7 @@ public class ShelfController {
         List<Object[]> rowData = new ArrayList<>();
         int flagged = 0;
 
-        for (ShelfReport row : sql.getStockingReport(dialog.getMonth(), year)) {
+        for (ShelfReport row : sql.getStockingReport(month, year)) {
             if (row.needsRestock())
                 flagged++;
 
@@ -285,10 +287,10 @@ public class ShelfController {
             });
         }
 
-        String month = java.time.Month.of(dialog.getMonth())
+        String monthString = java.time.Month.of(dialog.getMonth())
                 .getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH);
 
-        dialog.setReportTitle("Shelf Stocking Report - " + month + " " + year,
+        dialog.setReportTitle("Shelf Stocking Report - " + monthString + " " + year,
                 rowData.size() + " shelves, " + flagged + " need restocking (below "
                 + ShelfStatus.LOW_THRESHOLD_PERCENT + "% filled)");
         dialog.setReportRowData(rowData);
