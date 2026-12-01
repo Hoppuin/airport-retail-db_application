@@ -280,4 +280,51 @@ public class InventorySQL {
 
         return list;
     }
+
+    public List<Object[]> getExpiringProductReport(int month, int year) {
+        List<Object[]> list = new ArrayList<>();
+
+        LocalDate start = LocalDate.of(year, month, 1);
+        LocalDate end = start.plusDays(30);
+
+        StringBuilder query = new StringBuilder();
+        query.append("SELECT p.product_code, p.product_name, i.quantity, ");
+        query.append("i.inventory_location, CONCAT(s.aisle_no, '-', s.position) AS shelf_location, i.expiration_date ");
+        query.append("FROM inventory i ");
+        query.append("JOIN product p ON i.product_code = p.product_code ");
+        query.append("JOIN shelf s ON i.shelf_id = s.shelf_id ");
+        query.append("WHERE i.expiration_date IS NOT NULL ");
+        query.append("AND i.expiration_date BETWEEN ? AND ? ");
+        query.append("ORDER BY i.expiration_date, p.product_code ");
+
+        Connection c = Database.getConnection();
+        if (c == null) {
+            System.out.println("No database connection.");
+            return list;
+        }
+
+        try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
+
+            pstmt.setDate(1, Date.valueOf(start));
+            pstmt.setDate(2, Date.valueOf(end));
+
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                list.add(new Object[]{
+                    rs.getInt("product_code"),
+                    rs.getString("product_name"),
+                    rs.getInt("quantity"),
+                    rs.getString("inventory_location"),
+                    rs.getString("shelf_location"),
+                    rs.getDate("expiration_date").toLocalDate().toString()
+                });
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return list;
+    }
 }
