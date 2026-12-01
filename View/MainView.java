@@ -148,8 +148,16 @@ public class MainView extends javax.swing.JFrame {
     }
 
     // Click handler for the Generate Report button on the Inventory tab
-    public void setGenerateInventoryReportListener(java.awt.event.ActionListener listener) {
-        btn_generateInventoryReport.addActionListener(listener);
+    public void setGenerateInventoryStatusReportListener(java.awt.event.ActionListener listener) {
+        btn_generateInventoryStatusReport.addActionListener(listener);
+    }
+
+    public void setGenerateProductExpirationReportListener(java.awt.event.ActionListener listener) {
+        btn_generateProductExpirationReport.addActionListener(listener);
+    }
+
+    public void setGenerateDiscontinuedReportListener(java.awt.event.ActionListener listener) {
+        btn_generateDiscontinuedReport.addActionListener(listener);
     }
 
 
@@ -286,7 +294,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         pnl_productHeader = new javax.swing.JPanel();
         lbl_productTitle = new javax.swing.JLabel();
         lbl_productSubtitle = new javax.swing.JLabel();
-        btn_generateProductReport = new javax.swing.JButton();
         pnl_productToolbar = new javax.swing.JPanel();
         lbl_productSearch = new javax.swing.JLabel();
         txt_productSearch = new javax.swing.JTextField();
@@ -324,7 +331,9 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         pnl_inventoryHeader = new javax.swing.JPanel();
         lbl_inventoryTitle = new javax.swing.JLabel();
         lbl_inventorySubtitle = new javax.swing.JLabel();
-        btn_generateInventoryReport = new javax.swing.JButton();
+        btn_generateInventoryStatusReport = new javax.swing.JButton();
+        btn_generateProductExpirationReport = new javax.swing.JButton();
+        btn_generateDiscontinuedReport = new javax.swing.JButton();
         pnl_inventoryToolbar = new javax.swing.JPanel();
         lbl_inventorySearch = new javax.swing.JLabel();
         txt_inventorySearch = new javax.swing.JTextField();
@@ -343,7 +352,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         pnl_supplierHeader = new javax.swing.JPanel();
         lbl_supplierTitle = new javax.swing.JLabel();
         lbl_supplierSubtitle = new javax.swing.JLabel();
-        btn_generateSupplierReport = new javax.swing.JButton();
         pnl_supplierToolbar = new javax.swing.JPanel();
         lbl_supplierSearch = new javax.swing.JLabel();
         txt_supplierSearch = new javax.swing.JTextField();
@@ -411,11 +419,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         lbl_productSubtitle.setForeground(new java.awt.Color(102, 102, 102));
         lbl_productSubtitle.setText("Manage product records, including codes, names, categories, descriptions, prices, and discontinued status");
 
-        btn_generateProductReport.setBackground(new java.awt.Color(3, 148, 130));
-        btn_generateProductReport.setForeground(new java.awt.Color(255, 255, 255));
-        btn_generateProductReport.setText("Generate Report");
-        btn_generateProductReport.setPreferredSize(new java.awt.Dimension(110, 25));
-
         javax.swing.GroupLayout pnl_productHeaderLayout = new javax.swing.GroupLayout(pnl_productHeader);
         pnl_productHeader.setLayout(pnl_productHeaderLayout);
         pnl_productHeaderLayout.setHorizontalGroup(
@@ -424,8 +427,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
                 .addGroup(pnl_productHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lbl_productTitle)
                     .addComponent(lbl_productSubtitle))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btn_generateProductReport, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         pnl_productHeaderLayout.setVerticalGroup(
@@ -434,10 +435,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
                 .addComponent(lbl_productTitle)
                 .addGap(0, 2, Short.MAX_VALUE)
                 .addComponent(lbl_productSubtitle))
-            .addGroup(pnl_productHeaderLayout.createSequentialGroup()
-                .addGap(9, 9, 9)
-                .addComponent(btn_generateProductReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
         );
 
         pnl_productToolbar.setBackground(new java.awt.Color(255, 255, 255));
@@ -796,12 +793,22 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         lbl_inventoryTitle.setText("Inventory Management");
 
         lbl_inventorySubtitle.setForeground(new java.awt.Color(102, 102, 102));
-        lbl_inventorySubtitle.setText("Track stock quantities, inventory locations, supplier sources, expiration dates, and restock dates for all products");
+        lbl_inventorySubtitle.setText("Track stock quantities, locations, suppliers, expiration and restock dates");
 
-        btn_generateInventoryReport.setBackground(new java.awt.Color(3, 148, 130));
-        btn_generateInventoryReport.setForeground(new java.awt.Color(255, 255, 255));
-        btn_generateInventoryReport.setText("Generate Report");
-        btn_generateInventoryReport.setPreferredSize(new java.awt.Dimension(110, 25));
+        btn_generateInventoryStatusReport.setBackground(new java.awt.Color(3, 148, 130));
+        btn_generateInventoryStatusReport.setForeground(new java.awt.Color(255, 255, 255));
+        btn_generateInventoryStatusReport.setText("Inventory Status");
+        btn_generateInventoryStatusReport.setPreferredSize(new java.awt.Dimension(110, 25));
+
+        btn_generateProductExpirationReport.setBackground(new java.awt.Color(3, 148, 130));
+        btn_generateProductExpirationReport.setForeground(new java.awt.Color(255, 255, 255));
+        btn_generateProductExpirationReport.setText("Expiration");
+        btn_generateProductExpirationReport.setPreferredSize(new java.awt.Dimension(110, 25));
+
+        btn_generateDiscontinuedReport.setBackground(new java.awt.Color(3, 148, 130));
+        btn_generateDiscontinuedReport.setForeground(new java.awt.Color(255, 255, 255));
+        btn_generateDiscontinuedReport.setText("Discontinued");
+        btn_generateDiscontinuedReport.setPreferredSize(new java.awt.Dimension(110, 25));
 
         javax.swing.GroupLayout pnl_inventoryHeaderLayout = new javax.swing.GroupLayout(pnl_inventoryHeader);
         pnl_inventoryHeader.setLayout(pnl_inventoryHeaderLayout);
@@ -812,7 +819,11 @@ public void setDeleteSupplierListener(IntConsumer listener) {
                     .addComponent(lbl_inventoryTitle)
                     .addComponent(lbl_inventorySubtitle))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btn_generateInventoryReport, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_generateInventoryStatusReport, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btn_generateProductExpirationReport, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btn_generateDiscontinuedReport, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         pnl_inventoryHeaderLayout.setVerticalGroup(
@@ -823,7 +834,10 @@ public void setDeleteSupplierListener(IntConsumer listener) {
                 .addComponent(lbl_inventorySubtitle))
             .addGroup(pnl_inventoryHeaderLayout.createSequentialGroup()
                 .addGap(9, 9, 9)
-                .addComponent(btn_generateInventoryReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(pnl_inventoryHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING) // <-- changed from Alignment.BASELINE
+                    .addComponent(btn_generateInventoryStatusReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btn_generateProductExpirationReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btn_generateDiscontinuedReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -991,11 +1005,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         lbl_supplierSubtitle.setForeground(new java.awt.Color(102, 102, 102));
         lbl_supplierSubtitle.setText("Manage supplier records, including contact numbers, email addresses, business addresses, and active status");
 
-        btn_generateSupplierReport.setBackground(new java.awt.Color(3, 148, 130));
-        btn_generateSupplierReport.setForeground(new java.awt.Color(255, 255, 255));
-        btn_generateSupplierReport.setText("Generate Report");
-        btn_generateSupplierReport.setPreferredSize(new java.awt.Dimension(110, 25));
-
         javax.swing.GroupLayout pnl_supplierHeaderLayout = new javax.swing.GroupLayout(pnl_supplierHeader);
         pnl_supplierHeader.setLayout(pnl_supplierHeaderLayout);
         pnl_supplierHeaderLayout.setHorizontalGroup(
@@ -1004,8 +1013,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
                 .addGroup(pnl_supplierHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lbl_supplierTitle)
                     .addComponent(lbl_supplierSubtitle))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btn_generateSupplierReport, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         pnl_supplierHeaderLayout.setVerticalGroup(
@@ -1014,10 +1021,6 @@ public void setDeleteSupplierListener(IntConsumer listener) {
                 .addComponent(lbl_supplierTitle)
                 .addGap(0, 2, Short.MAX_VALUE)
                 .addComponent(lbl_supplierSubtitle))
-            .addGroup(pnl_supplierHeaderLayout.createSequentialGroup()
-                .addGap(9, 9, 9)
-                .addComponent(btn_generateSupplierReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
         );
 
         pnl_supplierToolbar.setBackground(new java.awt.Color(255, 255, 255));
@@ -1262,10 +1265,10 @@ public void setDeleteSupplierListener(IntConsumer listener) {
     private javax.swing.JButton btn_addInventory;
     private javax.swing.JButton btn_addShelf;
     private javax.swing.JButton btn_addSupplier;
-    private javax.swing.JButton btn_generateProductReport;
     private javax.swing.JButton btn_generateShelfReport;
-    private javax.swing.JButton btn_generateInventoryReport;
-    private javax.swing.JButton btn_generateSupplierReport;
+    private javax.swing.JButton btn_generateInventoryStatusReport;
+    private javax.swing.JButton btn_generateProductExpirationReport;
+    private javax.swing.JButton btn_generateDiscontinuedReport;
     private javax.swing.JComboBox<String> cmb_inventoryLocation;
     private javax.swing.JComboBox<String> cmb_inventoryRestockMonth;
     private javax.swing.JComboBox<String> cmb_productCategory;

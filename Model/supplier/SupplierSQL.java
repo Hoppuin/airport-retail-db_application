@@ -13,7 +13,7 @@ public class SupplierSQL
     public boolean add(Supplier supplier) 
     {
         StringBuilder query = new StringBuilder();
-        query.append("INSERT INTO supplier_record ");
+        query.append("INSERT INTO supplier ");
         query.append("(supplier_name, contact_number, email, address, status) ");
         query.append("VALUES (?, ?, ?, ?, ?) ");
 
@@ -50,7 +50,7 @@ public class SupplierSQL
     public void delete(int supplierId) 
     {
         StringBuilder query = new StringBuilder();
-        query.append("DELETE FROM supplier_record ");
+        query.append("DELETE FROM supplier ");
         query.append("WHERE supplier_id = ? ");
 
         Connection c = Database.getConnection();
@@ -75,7 +75,7 @@ public class SupplierSQL
     public boolean update(Supplier supplier) 
     {
         StringBuilder query = new StringBuilder();
-        query.append("UPDATE supplier_record SET ");
+        query.append("UPDATE supplierSET ");
         query.append("supplier_name = ?, contact_number = ?, ");
         query.append("email = ?, address = ?, status = ? ");
         query.append("WHERE supplier_id = ? ");
@@ -116,7 +116,7 @@ public class SupplierSQL
         StringBuilder query = new StringBuilder();
 
         query.append("SELECT * ");
-        query.append("FROM supplier_record ");
+        query.append("FROM supplier ");
         query.append("WHERE (supplier_name LIKE ? OR supplier_id LIKE ?) ");
         query.append("AND (? = 'All' OR address LIKE ?) ");
         query.append("AND (? = 'All' OR status = ?) ");
