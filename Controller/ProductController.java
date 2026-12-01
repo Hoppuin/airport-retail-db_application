@@ -46,7 +46,8 @@ public class ProductController {
             }
 
             Product product = new Product(0, name, dialog.getProductCategory(),
-                                    dialog.getDescriptionText(), price, false);
+                                    dialog.getDescriptionText(), price,
+                                    "Discontinued".equals(dialog.getProductStatus()));
 
             // for duplicates
             if (!sql.add(product)) {
@@ -90,7 +91,8 @@ public class ProductController {
         AddProductDialog dialog = new AddProductDialog(view, true);
         dialog.setEditMode(
             String.valueOf(rowData[0]), String.valueOf(rowData[1]), String.valueOf(rowData[2]),
-            String.valueOf(rowData[4]), String.valueOf(rowData[3]));
+            String.valueOf(rowData[4]), String.valueOf(rowData[3]),
+            String.valueOf(rowData[5]));
 
         dialog.getAddButton().addActionListener(e -> {
             String name = dialog.getProductName();
@@ -110,7 +112,7 @@ public class ProductController {
             }
 
             int code = Integer.parseInt(String.valueOf(rowData[0]));
-            boolean discontinued = "Discontinued".equals(String.valueOf(rowData[5]));
+            boolean discontinued = "Discontinued".equals(dialog.getProductStatus());
 
             Product product = new Product(code, name, dialog.getProductCategory(), dialog.getDescriptionText(), price, discontinued);
             

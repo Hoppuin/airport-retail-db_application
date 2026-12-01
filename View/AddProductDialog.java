@@ -38,6 +38,9 @@ public class AddProductDialog extends javax.swing.JDialog {
     public String getDescriptionText() { 
         return txt_description.getText().trim(); 
     }
+    public String getProductStatus() { 
+        return (String) cmb_status.getSelectedItem(); 
+    }
     public javax.swing.JButton getAddButton() { 
         return btn_add; 
     }
@@ -70,6 +73,9 @@ public class AddProductDialog extends javax.swing.JDialog {
         txt_unitPrice.putClientProperty("JComponent.roundRect", true);
         lbl_description = new javax.swing.JLabel();
         txt_description = new javax.swing.JTextField();
+        lbl_status = new javax.swing.JLabel();
+        cmb_status = new javax.swing.JComboBox<>();
+        cmb_status.putClientProperty("JComponent.roundRect", true);
         btn_cancel = new javax.swing.JButton();
         btn_add = new javax.swing.JButton();
 
@@ -137,6 +143,11 @@ public class AddProductDialog extends javax.swing.JDialog {
 
         txt_description.setPreferredSize(new java.awt.Dimension(71, 75));
 
+        lbl_status.setText("Status:");
+
+        cmb_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Active", "Discontinued" }));
+        cmb_status.setPreferredSize(new java.awt.Dimension(70, 30));
+
         javax.swing.GroupLayout pnl_formLayout = new javax.swing.GroupLayout(pnl_form);
         pnl_form.setLayout(pnl_formLayout);
         pnl_formLayout.setHorizontalGroup(
@@ -164,7 +175,9 @@ public class AddProductDialog extends javax.swing.JDialog {
                                     .addComponent(txt_unitPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txt_name, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lbl_unitPrice)))
-                            .addComponent(txt_description, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(txt_description, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbl_status)
+                            .addComponent(cmb_status, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(20, 20, 20))
                     .addGroup(pnl_formLayout.createSequentialGroup()
                         .addComponent(lbl_category)
@@ -193,6 +206,10 @@ public class AddProductDialog extends javax.swing.JDialog {
                 .addComponent(lbl_description)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txt_description, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lbl_status)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmb_status, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(20, Short.MAX_VALUE))
         );
 
@@ -299,10 +316,12 @@ public class AddProductDialog extends javax.swing.JDialog {
     private javax.swing.JButton btn_add;
     private javax.swing.JButton btn_cancel;
     private javax.swing.JComboBox<String> cmb_category;
+    private javax.swing.JComboBox<String> cmb_status;
     private javax.swing.JLabel lbl_category;
     private javax.swing.JLabel lbl_description;
     private javax.swing.JLabel lbl_name;
     private javax.swing.JLabel lbl_productCode;
+    private javax.swing.JLabel lbl_status;
     private javax.swing.JLabel lbl_subtitle;
     private javax.swing.JLabel lbl_title;
     private javax.swing.JLabel lbl_unitPrice;
@@ -315,7 +334,7 @@ public class AddProductDialog extends javax.swing.JDialog {
     private javax.swing.JTextField txt_unitPrice;
     // End of variables declaration     
     
-    public void setEditMode(String productCode, String productName, String productCategory, String unitPrice, String description) {
+    public void setEditMode(String productCode, String productName, String productCategory, String unitPrice, String description, String status) {
         lbl_title.setText("Edit Product");
         lbl_subtitle.setText("Update the product details below");
         btn_add.setText("Confirm");
@@ -326,6 +345,7 @@ public class AddProductDialog extends javax.swing.JDialog {
         cmb_category.setSelectedItem(productCategory);
         txt_unitPrice.setText(unitPrice);
         txt_description.setText(description);
+        cmb_status.setSelectedItem(status);
     }
 }
 
