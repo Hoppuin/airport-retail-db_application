@@ -99,6 +99,7 @@ public class ShelfController {
             }
 
             loadShelves();
+            JOptionPane.showMessageDialog(view, "Shelf added successfully.");
             dialog.dispose();
         });
 
@@ -127,6 +128,7 @@ public class ShelfController {
                 return;
             }
             loadShelves();
+            JOptionPane.showMessageDialog(view, "Shelf deleted successfully.");
         }
     }
 
@@ -209,6 +211,7 @@ public class ShelfController {
             }
 
             loadShelves();
+            JOptionPane.showMessageDialog(view, "Shelf changed successfully.");
             dialog.dispose();
         });
 

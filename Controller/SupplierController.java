@@ -45,6 +45,7 @@ public class SupplierController
             }
 
             loadSuppliers();
+            JOptionPane.showMessageDialog(view, "Supplier addded successfully.");
             dialog.dispose();
         });
 
@@ -69,6 +70,7 @@ public class SupplierController
         if (choice == JOptionPane.YES_OPTION) {
             sql.delete(id);
             loadSuppliers();
+            JOptionPane.showMessageDialog(view, "Supplier deleted successfully.");
         }
     }
 
@@ -102,6 +104,7 @@ public class SupplierController
             }
 
             loadSuppliers();
+            JOptionPane.showMessageDialog(view, "Supplier changed successfully.");
             dialog.dispose();
         });
 

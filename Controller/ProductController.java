@@ -56,6 +56,7 @@ public class ProductController {
             }
 
             loadProducts();
+            JOptionPane.showMessageDialog(dialog, "Product added successfully.");
             dialog.dispose();
         });
 
@@ -79,6 +80,7 @@ public class ProductController {
         if (choice == JOptionPane.YES_OPTION) {
             sql.delete(code);
             loadProducts();
+            JOptionPane.showMessageDialog(view, "Product deleted successfully.");
         }
     }
 
@@ -123,6 +125,7 @@ public class ProductController {
             }
 
             loadProducts();
+            JOptionPane.showMessageDialog(dialog, "Product changed successfully.");
             dialog.dispose();
         });
 

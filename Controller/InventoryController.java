@@ -43,6 +43,7 @@ public class InventoryController {
             }
 
             loadInventory();
+            JOptionPane.showMessageDialog(view, "Inventory added successfully.");
             dialog.dispose();
         });
 
@@ -65,6 +66,7 @@ public class InventoryController {
         if (choice == JOptionPane.YES_OPTION) {
             sql.delete(id);
             loadInventory();
+            JOptionPane.showMessageDialog(view, "Inventory deleted successfully.");
         }
     }
 
@@ -102,6 +104,7 @@ public class InventoryController {
             }
 
             loadInventory();
+            JOptionPane.showMessageDialog(view, "Inventory changed successfully.");
             dialog.dispose();
         });
 
