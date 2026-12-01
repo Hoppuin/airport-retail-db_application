@@ -123,7 +123,7 @@ public class AddSupplierDialog extends javax.swing.JDialog {
 
         lbl_status.setText("Status:");
 
-        cmb_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Active", "Inactive", "Blacklisted" }));
+        cmb_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Active", "Inactive" }));
         cmb_status.setPreferredSize(new java.awt.Dimension(70, 30));
 
         javax.swing.GroupLayout pnl_formLayout = new javax.swing.GroupLayout(pnl_form);
