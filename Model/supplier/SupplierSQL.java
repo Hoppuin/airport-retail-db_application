@@ -75,7 +75,11 @@ public class SupplierSQL
     public boolean update(Supplier supplier) 
     {
         StringBuilder query = new StringBuilder();
+<<<<<<< HEAD
         query.append("UPDATE supplierSET ");
+=======
+        query.append("UPDATE supplier SET ");
+>>>>>>> e1e0db93914aaa74516b0a6b9628027beeea22d3
         query.append("supplier_name = ?, contact_number = ?, ");
         query.append("email = ?, address = ?, status = ? ");
         query.append("WHERE supplier_id = ? ");
