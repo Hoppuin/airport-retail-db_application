@@ -848,7 +848,7 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         lbl_inventorySearch.setText("Search");
         lbl_inventorySearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_inventorySearch.putClientProperty("JTextField.placeholderText", "name...");
+        txt_inventorySearch.putClientProperty("JTextField.placeholderText", "inventory ID or product code...");
         txt_inventorySearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_inventorySearch.addActionListener(this::txt_inventorySearchActionPerformed);
 
@@ -1030,7 +1030,7 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         lbl_supplierSearch.setText("Search");
         lbl_supplierSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_supplierSearch.putClientProperty("JTextField.placeholderText", "name...");
+        txt_supplierSearch.putClientProperty("JTextField.placeholderText", "supplier ID or supplier name...");
         txt_supplierSearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_supplierSearch.addActionListener(this::txt_supplierSearchActionPerformed);
 
