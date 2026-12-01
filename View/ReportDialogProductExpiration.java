@@ -22,6 +22,30 @@ public class ReportDialogProductExpiration extends javax.swing.JDialog {
         initComponents();
     }
 
+    public String getSelectedMonthName() {
+    return (String) cmb_month.getSelectedItem();
+    }
+
+    public int getSelectedMonthNumber() {
+        return cmb_month.getSelectedIndex() + 1;
+    }
+
+    public String getYearString() {
+        return txt_year.getText().trim();
+    }
+
+    public javax.swing.JButton getGenerateButton() {
+        return btn_generate;
+    }
+
+    public void setReportRowData(java.util.List<Object[]> rowData) {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tbl_report.getModel();
+        model.setRowCount(0);
+        for (Object[] row : rowData) {
+            model.addRow(row);
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
