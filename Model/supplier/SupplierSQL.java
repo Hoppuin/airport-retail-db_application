@@ -152,7 +152,7 @@ public class SupplierSQL
                     rs.getString("contact_number"),
                     rs.getString("email"),
                     rs.getString("address"),
-                    SupplierStatus.valueOf(rs.getString("status"))
+                    SupplierStatus.valueOf(rs.getString("status").toUpperCase())
                 ));
             }
 
