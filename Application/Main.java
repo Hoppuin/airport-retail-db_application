@@ -25,18 +25,5 @@ public class Main {
         MainView view = new MainView();
         new MainController(view);
         view.setVisible(true);
-
-        /* try dialog windows eto yung for the adding of data
-
-        
-        new AddShelfDialog(null, true).setVisible(true);
-        new AddInventoryDialog(null, true).setVisible(true);
-        new AddSupplierDialog(null, true).setVisible(true);
-        */
-
-
-        // testingm
-        // Product p = new Product(0, "Test Item", "Snacks", "Test description", 99.50, false);
-        // new ProductSQL().add(p);
     }
 }
