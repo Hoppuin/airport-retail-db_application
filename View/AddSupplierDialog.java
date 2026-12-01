@@ -243,6 +243,7 @@ public class AddSupplierDialog extends javax.swing.JDialog {
 
     private void btn_cancelActionPerformed(java.awt.event.ActionEvent evt) {                                           
         // TODO add your handling code here:
+        dispose();
     }                                          
 
     private void txt_supplierIdActionPerformed(java.awt.event.ActionEvent evt) {                                               
