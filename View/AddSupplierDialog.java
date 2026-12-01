@@ -97,7 +97,7 @@ public class AddSupplierDialog extends javax.swing.JDialog {
 
         lbl_supplierId.setText("Supplier ID:");
 
-        txt_supplierId.putClientProperty("JTextField.placeholderText", "e.g. SUP-001");
+        txt_supplierId.putClientProperty("JTextField.placeholderText", "e.g. 1");
         txt_supplierId.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_supplierId.addActionListener(this::txt_supplierIdActionPerformed);
 

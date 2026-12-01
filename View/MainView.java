@@ -444,7 +444,7 @@ public void setDeleteSupplierListener(IntConsumer listener) {
         lbl_productSearch.setText("Search");
         lbl_productSearch.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
 
-        txt_productSearch.putClientProperty("JTextField.placeholderText", "name or code...");
+        txt_productSearch.putClientProperty("JTextField.placeholderText", "name or product code...");
         txt_productSearch.setPreferredSize(new java.awt.Dimension(65, 22));
         txt_productSearch.addActionListener(this::txt_productSearchActionPerformed);
 

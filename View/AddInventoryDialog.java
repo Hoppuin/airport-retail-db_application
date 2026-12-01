@@ -105,7 +105,7 @@ public class AddInventoryDialog extends javax.swing.JDialog {
 
         lbl_inventoryId.setText("Inventory ID:");
 
-        txt_inventoryId.putClientProperty("JTextField.placeholderText", "auto-incremented");
+        txt_inventoryId.putClientProperty("JTextField.placeholderText", "Auto-incremented");
         txt_inventoryId.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_inventoryId.addActionListener(this::txt_inventoryIdActionPerformed);
 

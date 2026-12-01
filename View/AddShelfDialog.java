@@ -131,7 +131,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_shelfId.setText("Shelf ID:");
 
-        txt_shelfId.putClientProperty("JTextField.placeholderText", "auto-incremented");
+        txt_shelfId.putClientProperty("JTextField.placeholderText", "Auto-incremented");
         txt_shelfId.setEditable(false);
         txt_shelfId.setPreferredSize(new java.awt.Dimension(70, 25));
         txt_shelfId.addActionListener(this::txt_shelfIdActionPerformed);
@@ -143,7 +143,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. 1001");
+        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. 1");
         txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
 
         lbl_status.setText("Status:");
