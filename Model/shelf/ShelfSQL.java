@@ -159,13 +159,15 @@ public class ShelfSQL {
 
 
     // ShelfReport
-    public List<ShelfReport> getStockingReport() {
+    public List<ShelfReport> getStockingReport(int month, int year) {
         List<ShelfReport> list = new ArrayList<>();
         StringBuilder query = new StringBuilder();
 
         query.append("SELECT s.aisle_no, s.position, s.capacity, p.product_name, p.product_category, s.quantity_on_shelf ");
         query.append("FROM shelf s ");
         query.append("JOIN product p ON s.product_code = p.product_code ");
+        query.append("WHERE MONTH(s.last_restocked_date) = ? ");
+        query.append("AND YEAR(s.last_restocked_date) = ? ");
         query.append("ORDER BY s.aisle_no, s.position ");
 
         Connection c = Database.getConnection();
@@ -176,6 +178,9 @@ public class ShelfSQL {
 
         try (PreparedStatement pstmt = c.prepareStatement(query.toString())) {
 
+            pstmt.setInt(1, month);
+            pstmt.setInt(2, year);
+            
             ResultSet rs = pstmt.executeQuery();
 
             while (rs.next()) {

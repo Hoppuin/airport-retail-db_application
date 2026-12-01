@@ -269,7 +269,7 @@ public class ShelfController {
         List<Object[]> rowData = new ArrayList<>();
         int flagged = 0;
 
-        for (ShelfReport row : sql.getStockingReport()) {
+        for (ShelfReport row : sql.getStockingReport(dialog.getMonth(), year)) {
             if (row.needsRestock())
                 flagged++;
 
