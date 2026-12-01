@@ -42,11 +42,11 @@ public class AddInventoryDialog extends javax.swing.JDialog {
         txt_inventoryId = new javax.swing.JTextField();
         txt_inventoryId.putClientProperty("JComponent.roundRect", true);
         lbl_productCode = new javax.swing.JLabel();
-        txt_productCode = new javax.swing.JTextField();
-        txt_productCode.putClientProperty("JComponent.roundRect", true);
+        cmb_productCode = new javax.swing.JComboBox<>();
+        cmb_productCode.putClientProperty("JComponent.roundRect", true);
         lbl_supplierId = new javax.swing.JLabel();
-        txt_supplierId = new javax.swing.JTextField();
-        txt_supplierId.putClientProperty("JComponent.roundRect", true);
+        cmb_supplierId = new javax.swing.JComboBox<>();
+        cmb_supplierId.putClientProperty("JComponent.roundRect", true);
         lbl_quantity = new javax.swing.JLabel();
         txt_quantity = new javax.swing.JTextField();
         txt_quantity.putClientProperty("JComponent.roundRect", true);
@@ -54,8 +54,8 @@ public class AddInventoryDialog extends javax.swing.JDialog {
         cmb_inventoryLocation = new javax.swing.JComboBox<>();
         cmb_inventoryLocation.putClientProperty("JComponent.roundRect", true);
         lbl_shelfId = new javax.swing.JLabel();
-        txt_shelfId = new javax.swing.JTextField();
-        txt_shelfId.putClientProperty("JComponent.roundRect", true);
+        cmb_shelfId = new javax.swing.JComboBox<>();
+        cmb_shelfId.putClientProperty("JComponent.roundRect", true);
         lbl_expirationDate = new javax.swing.JLabel();
         txt_expirationDate = new javax.swing.JTextField();
         txt_expirationDate.putClientProperty("JComponent.roundRect", true);
@@ -111,13 +111,13 @@ public class AddInventoryDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. 1");
-        txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
+        cmb_productCode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmb_productCode.setPreferredSize(new java.awt.Dimension(70, 30));
 
         lbl_supplierId.setText("Supplier ID:");
 
-        txt_supplierId.putClientProperty("JTextField.placeholderText", "e.g. 1");
-        txt_supplierId.setPreferredSize(new java.awt.Dimension(70, 25));
+        cmb_supplierId.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmb_supplierId.setPreferredSize(new java.awt.Dimension(70, 30));
 
         lbl_quantity.setText("Quantity:");
 
@@ -131,8 +131,8 @@ public class AddInventoryDialog extends javax.swing.JDialog {
 
         lbl_shelfId.setText("Shelf ID:");
 
-        txt_shelfId.putClientProperty("JTextField.placeholderText", "e.g. 1");
-        txt_shelfId.setPreferredSize(new java.awt.Dimension(70, 25));
+        cmb_shelfId.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmb_shelfId.setPreferredSize(new java.awt.Dimension(70, 30));
 
         lbl_expirationDate.setText("Expiration Date:");
 
@@ -157,7 +157,7 @@ public class AddInventoryDialog extends javax.swing.JDialog {
                             .addComponent(lbl_inventoryLocation)
                             .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addComponent(txt_inventoryId, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(txt_supplierId, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(cmb_supplierId, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(txt_expirationDate, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lbl_expirationDate)
@@ -174,9 +174,9 @@ public class AddInventoryDialog extends javax.swing.JDialog {
                     .addComponent(lbl_restockDate)
                     .addComponent(txt_quantity, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbl_quantity)
-                    .addComponent(txt_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmb_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbl_shelfId)
-                    .addComponent(txt_shelfId, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmb_shelfId, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20))
         );
         pnl_formLayout.setVerticalGroup(
@@ -189,14 +189,14 @@ public class AddInventoryDialog extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txt_inventoryId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txt_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmb_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbl_supplierId)
                     .addComponent(lbl_quantity))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txt_supplierId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmb_supplierId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txt_quantity, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -205,7 +205,7 @@ public class AddInventoryDialog extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmb_inventoryLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txt_shelfId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmb_shelfId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(pnl_formLayout.createSequentialGroup()
@@ -273,21 +273,33 @@ public class AddInventoryDialog extends javax.swing.JDialog {
     }// </editor-fold>                        
 
     
+    public void setProductCodes(java.util.List<String> options) {
+        cmb_productCode.setModel(new javax.swing.DefaultComboBoxModel<>(options.toArray(new String[0])));
+    }
+
+    public void setSupplierIds(java.util.List<String> options) {
+        cmb_supplierId.setModel(new javax.swing.DefaultComboBoxModel<>(options.toArray(new String[0])));
+    }
+
+    public void setShelfIds(java.util.List<String> options) {
+        cmb_shelfId.setModel(new javax.swing.DefaultComboBoxModel<>(options.toArray(new String[0])));
+    }
+
     // Getters so that InventoryController can read AddInventoryDialog inputs
     public String getInventoryId() {
         return txt_inventoryId.getText().trim();
     }
 
     public String getProductCodeString() {
-        return txt_productCode.getText().trim();
+        return (String) cmb_productCode.getSelectedItem();
     }
 
     public String getSupplierIdString() {
-        return txt_supplierId.getText().trim();
+        return (String) cmb_supplierId.getSelectedItem();
     }
 
     public String getShelfIdString() {
-        return txt_shelfId.getText().trim();
+        return (String) cmb_shelfId.getSelectedItem();
     }
 
     public String getQuantityString() {
@@ -323,9 +335,9 @@ public class AddInventoryDialog extends javax.swing.JDialog {
 
         txt_inventoryId.setText(inventoryId);
         txt_inventoryId.setEditable(false);
-        txt_productCode.setText(productCode);
-        txt_supplierId.setText(supplierId);
-        txt_shelfId.setText(shelfId);
+        cmb_productCode.setSelectedItem(productCode);
+        cmb_supplierId.setSelectedItem(supplierId);
+        cmb_shelfId.setSelectedItem(shelfId);
         txt_quantity.setText(quantity);
         cmb_inventoryLocation.setSelectedItem(inventoryLocation);
         txt_expirationDate.setText(expirationDate);
@@ -382,6 +394,9 @@ public class AddInventoryDialog extends javax.swing.JDialog {
     private javax.swing.JButton btn_add;
     private javax.swing.JButton btn_cancel;
     private javax.swing.JComboBox<String> cmb_inventoryLocation;
+    private javax.swing.JComboBox<String> cmb_productCode;
+    private javax.swing.JComboBox<String> cmb_shelfId;
+    private javax.swing.JComboBox<String> cmb_supplierId;
     private javax.swing.JLabel lbl_expirationDate;
     private javax.swing.JLabel lbl_inventoryId;
     private javax.swing.JLabel lbl_inventoryLocation;
@@ -397,10 +412,7 @@ public class AddInventoryDialog extends javax.swing.JDialog {
     private javax.swing.JPanel pnl_root;
     private javax.swing.JTextField txt_expirationDate;
     private javax.swing.JTextField txt_inventoryId;
-    private javax.swing.JTextField txt_productCode;
     private javax.swing.JTextField txt_quantity;
     private javax.swing.JTextField txt_restockDate;
-    private javax.swing.JTextField txt_shelfId;
-    private javax.swing.JTextField txt_supplierId;
     // End of variables declaration                   
 }

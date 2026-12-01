@@ -2,6 +2,12 @@ package Controller;
 
 import Model.inventory.Inventory;
 import Model.inventory.InventorySQL;
+import Model.product.Product;
+import Model.product.ProductSQL;
+import Model.shelf.Shelf;
+import Model.shelf.ShelfSQL;
+import Model.supplier.Supplier;
+import Model.supplier.SupplierSQL;
 import View.AddInventoryDialog;
 import View.MainView;
 import java.time.LocalDate;
@@ -16,6 +22,9 @@ import View.ReportDialogInventoryStatus;
 public class InventoryController {
     private final MainView view;
     private final InventorySQL sql = new InventorySQL();
+    private final ProductSQL productSql = new ProductSQL();
+    private final SupplierSQL supplierSql = new SupplierSQL();
+    private final ShelfSQL shelfSql = new ShelfSQL();
 
     public InventoryController(MainView view) {
         this.view = view;
@@ -29,9 +38,32 @@ public class InventoryController {
         loadInventory();
     }
 
+    // Fill the Product Code, Supplier ID and Shelf ID dropdowns
+    private void loadDialogOptions(AddInventoryDialog dialog) {
+        List<String> productCodes = new ArrayList<>();
+        for (Product p : productSql.getByFilter("", "All", "All")) {
+            productCodes.add(String.valueOf(p.getProductCode()));
+        }
+
+        List<String> supplierIds = new ArrayList<>();
+        for (Supplier s : supplierSql.getByFilter("", "All", null)) {
+            supplierIds.add(String.valueOf(s.getSupplierId()));
+        }
+
+        List<String> shelfIds = new ArrayList<>();
+        for (Shelf sh : shelfSql.getByFilter("", "All", "All")) {
+            shelfIds.add(String.valueOf(sh.getShelfId()));
+        }
+
+        dialog.setProductCodes(productCodes);
+        dialog.setSupplierIds(supplierIds);
+        dialog.setShelfIds(shelfIds);
+    }
+
     // Add
     private void openAddDialog() {
         AddInventoryDialog dialog = new AddInventoryDialog(view, true);
+        loadDialogOptions(dialog);
         dialog.getCancelButton().addActionListener(e -> dialog.dispose());
 
         dialog.getAddButton().addActionListener(e -> {
@@ -79,6 +111,7 @@ public class InventoryController {
         Object[] rowData = view.getInventoryRow(row);
 
         AddInventoryDialog dialog = new AddInventoryDialog(view, true);
+        loadDialogOptions(dialog);
         dialog.getCancelButton().addActionListener(e -> dialog.dispose());
 
         String expText = "N/A".equals(String.valueOf(rowData[6])) ? "" : String.valueOf(rowData[6]);

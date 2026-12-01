@@ -1,5 +1,7 @@
 package Controller;
 
+import Model.product.Product;
+import Model.product.ProductSQL;
 import Model.shelf.Shelf;
 import Model.shelf.ShelfSQL;
 import Model.shelf.ShelfStatus;
@@ -17,6 +19,7 @@ import javax.swing.JOptionPane;
 public class ShelfController {
     private final MainView view;
     private final ShelfSQL sql = new ShelfSQL();
+    private final ProductSQL productSql = new ProductSQL();
 
     public ShelfController(MainView view) {
         this.view = view;
@@ -30,9 +33,19 @@ public class ShelfController {
 
 
 
+    // Product codes for the dropdown
+    private List<String> getProductCodes() {
+        List<String> codes = new ArrayList<>();
+        for (Product p : productSql.getByFilter("", "All", "All")) {
+            codes.add(String.valueOf(p.getProductCode()));
+        }
+        return codes;
+    }
+
     // Add
     private void openAddDialog() {
         AddShelfDialog dialog = new AddShelfDialog(view, true);
+        dialog.setProductCodes(getProductCodes());
 
         dialog.getAddButton().addActionListener(e -> {
             int productCode;
@@ -139,6 +152,7 @@ public class ShelfController {
         Object[] rowData = view.getShelfRow(row);
 
         AddShelfDialog dialog = new AddShelfDialog(view, true);
+        dialog.setProductCodes(getProductCodes());
         // order must match your AddShelfDialog.setEditMode(...) parameters
         dialog.setEditMode(
             String.valueOf(rowData[0]), String.valueOf(rowData[1]), String.valueOf(rowData[2]),

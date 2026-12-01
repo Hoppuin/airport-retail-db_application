@@ -22,6 +22,10 @@ public class AddShelfDialog extends javax.swing.JDialog {
         initComponents();
     }
 
+    public void setProductCodes(java.util.List<String> options) {
+        cmb_productCode.setModel(new javax.swing.DefaultComboBoxModel<>(options.toArray(new String[0])));
+    }
+
     // Getters so that ShelfController can read AddShelfDialog inputs
     public String getShelfId() { 
         return txt_shelfId.getText().trim(); 
@@ -32,7 +36,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
     }
 
     public String getProductCodeString() { 
-        return txt_productCode.getText().trim(); 
+        return (String) cmb_productCode.getSelectedItem(); 
     }
 
     public String getQuantityString() { 
@@ -74,8 +78,8 @@ public class AddShelfDialog extends javax.swing.JDialog {
         cmb_location = new javax.swing.JComboBox<>();
         cmb_location.putClientProperty("JComponent.roundRect", true);
         lbl_productCode = new javax.swing.JLabel();
-        txt_productCode = new javax.swing.JTextField();
-        txt_productCode.putClientProperty("JComponent.roundRect", true);
+        cmb_productCode = new javax.swing.JComboBox<>();
+        cmb_productCode.putClientProperty("JComponent.roundRect", true);
         lbl_status = new javax.swing.JLabel();
         cmb_status = new javax.swing.JComboBox<>();
         cmb_status.putClientProperty("JComponent.roundRect", true);
@@ -143,8 +147,8 @@ public class AddShelfDialog extends javax.swing.JDialog {
 
         lbl_productCode.setText("Product Code:");
 
-        txt_productCode.putClientProperty("JTextField.placeholderText", "e.g. 1");
-        txt_productCode.setPreferredSize(new java.awt.Dimension(70, 25));
+        cmb_productCode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmb_productCode.setPreferredSize(new java.awt.Dimension(70, 30));
 
         lbl_status.setText("Status:");
 
@@ -183,7 +187,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
                                 .addGap(0, 0, Short.MAX_VALUE)
                                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(txt_shelfId, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txt_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmb_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(txt_quantity, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addComponent(lbl_quantity)
@@ -219,7 +223,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
                     .addComponent(lbl_status))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txt_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmb_productCode, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmb_status, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnl_formLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -341,6 +345,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
     private javax.swing.JButton btn_add;
     private javax.swing.JButton btn_cancel;
     private javax.swing.JComboBox<String> cmb_location;
+    private javax.swing.JComboBox<String> cmb_productCode;
     private javax.swing.JComboBox<String> cmb_status;
     private javax.swing.JLabel lbl_capacity;
     private javax.swing.JLabel lbl_lastRestocked;
@@ -356,7 +361,6 @@ public class AddShelfDialog extends javax.swing.JDialog {
     private javax.swing.JPanel pnl_root;
     private javax.swing.JTextField txt_capacity;
     private javax.swing.JTextField txt_lastRestocked;
-    private javax.swing.JTextField txt_productCode;
     private javax.swing.JTextField txt_quantity;
     private javax.swing.JTextField txt_shelfId;
     // End of variables declaration           
@@ -371,7 +375,7 @@ public class AddShelfDialog extends javax.swing.JDialog {
         txt_shelfId.setText(shelfId);
         txt_shelfId.setEditable(false);
         cmb_location.setSelectedItem(location);
-        txt_productCode.setText(productCode);
+        cmb_productCode.setSelectedItem(productCode);
         txt_quantity.setText(quantity);
         txt_capacity.setText(capacity);
         txt_lastRestocked.setText(lastRestocked);
