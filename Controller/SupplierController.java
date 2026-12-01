@@ -178,7 +178,6 @@ public class SupplierController
     {
         if (text == null || text.isEmpty() || text.equalsIgnoreCase("All"))
             return null;
-        return SupplierStatus.valueOf(text.toUpperCase());
     }
 
     // ACTIVE -> "Active"
