@@ -21,7 +21,7 @@ public class InventoryController {
         view.setDeleteInventoryListener(this::deleteInventory);
         view.setEditInventoryListener(this::openEditDialog);
         view.setFilterInventoryListener(this::loadInventory);
-        view.setGenerateInventoryStatusReportListener(e -> openDiscontinuedReportDialog());
+        view.setGenerateDiscontinuedReportListener(e -> openDiscontinuedReportDialog());
         loadInventory();
     }
 
