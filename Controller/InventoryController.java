@@ -25,7 +25,7 @@ public class InventoryController {
         view.setFilterInventoryListener(this::loadInventory);
         view.setGenerateDiscontinuedReportListener(e -> openDiscontinuedReportDialog());
         view.setGenerateProductExpirationReportListener(e -> openExpirationReportDialog());
-        view.setGenerateShelfReportListener(e -> openInventoryStatusReportDialog());
+        view.setGenerateInventoryStatusReportListener(e -> openInventoryStatusReportDialog());
         loadInventory();
     }
 
